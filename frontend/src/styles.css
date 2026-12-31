@@ -27,6 +27,10 @@
   --bs-link-hover-color-rgb: 10, 69, 55;
   --bs-form-invalid-color: var(--danger);
   --bs-form-invalid-border-color: var(--danger);
+
+  /* Bootstrap scrolls smoothly. A page change can cancel that scroll halfway, which left a focused
+     message off the screen. */
+  scroll-behavior: auto;
 }
 
 /* Bootstrap parts */

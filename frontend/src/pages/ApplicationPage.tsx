@@ -27,6 +27,7 @@ export function ApplicationPage() {
   const [stepIndex, setStepIndex] = useState(0)
   const [formErrors, setFormErrors] = useState<string[]>([])
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const alertRef = useRef<HTMLDivElement>(null)
   const {
     register,
     control,
@@ -79,7 +80,8 @@ export function ApplicationPage() {
 
   function showApiError(error: ApiError) {
     const { fields, messages } = splitFieldErrors(error, ALL_FIELDS)
-    setFormErrors(messages)
+    flushSync(() => setFormErrors(messages))
+    alertRef.current?.focus()
     for (const { name, message } of fields) setError(name, { type: 'server', message })
     showFirstError(fields.map(({ name }) => name))
   }
@@ -122,7 +124,7 @@ export function ApplicationPage() {
           ))}
         </ol>
         {formErrors.length > 0 && (
-          <div className="alert alert-danger" role="alert">
+          <div className="alert alert-danger" role="alert" ref={alertRef} tabIndex={-1}>
             {formErrors.map((message, index) => (
               <div key={index}>{message}</div>
             ))}

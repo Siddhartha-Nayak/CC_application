@@ -4,6 +4,7 @@ import { flushSync } from 'react-dom'
 import { useForm, useWatch } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { submitApplication } from '../api/client'
+import { splitFieldErrors } from '../api/fieldErrors'
 import type { ApiError, ApplicationRequest, ApplicationResponse } from '../api/types'
 import {
   applicationSchema,
@@ -14,6 +15,7 @@ import {
   type ApplicationFormValues,
 } from '../application/applicationSchema'
 import { FormField } from '../components/FormField'
+import { SubmitButton } from '../components/SubmitButton'
 import { useApplicationResult } from '../context/applicationResult'
 
 const ALL_FIELDS = STEPS.flatMap((step) => step.fields)
@@ -74,15 +76,11 @@ export function ApplicationPage() {
     if (first) showStep(STEPS.findIndex((step) => step.fields.includes(first)), first)
   }
 
-  function showApiError({ message, fieldErrors }: ApiError) {
-    const known = ALL_FIELDS.filter((name) => fieldErrors.some((error) => error.field === name))
-    const unknown = fieldErrors.filter((error) => !ALL_FIELDS.some((name) => name === error.field))
-    setFormErrors([message, ...unknown.map((error) => error.message)])
-    for (const name of known) {
-      const fieldError = fieldErrors.find((error) => error.field === name)
-      setError(name, { type: 'server', message: fieldError?.message })
-    }
-    showFirstError(known)
+  function showApiError(error: ApiError) {
+    const { fields, messages } = splitFieldErrors(error, ALL_FIELDS)
+    setFormErrors(messages)
+    for (const { name, message } of fields) setError(name, { type: 'server', message })
+    showFirstError(fields.map(({ name }) => name))
   }
 
   async function send(request: ApplicationRequest) {
@@ -212,12 +210,10 @@ export function ApplicationPage() {
                 Back
               </button>
             )}
-            <button type="submit" className="btn btn-primary ms-auto" disabled={isSubmitting}>
-              {isSubmitting && (
-                <span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />
-              )}
-              {isSubmitting ? 'Sending…' : isLastStep ? 'Submit application' : 'Next'}
-            </button>
+            <SubmitButton
+              label={isLastStep ? 'Submit application' : 'Next'}
+              isSending={isSubmitting}
+            />
           </div>
         </form>
       </div>

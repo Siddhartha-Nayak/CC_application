@@ -73,6 +73,10 @@ public class CreditScore {
         return score;
     }
 
+    void updateScore(int score) {
+        this.score = score;
+    }
+
     public Instant getCreatedAt() {
         return createdAt;
     }

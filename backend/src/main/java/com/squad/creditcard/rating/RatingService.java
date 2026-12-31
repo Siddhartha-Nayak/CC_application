@@ -24,12 +24,18 @@ public class RatingService {
 
         String normalizedDocumentNumber = request.documentNumber().trim().toUpperCase(Locale.ROOT);
 
-        return repository.findByDocumentTypeAndDocumentNumber(request.documentType(), normalizedDocumentNumber)
-                .map(CreditScore::getScore)
-                .orElseGet(() -> {
-                    int calculatedScore = calculator.calculate(request);
-                    repository.save(new CreditScore(request.documentType(), normalizedDocumentNumber, calculatedScore));
-                    return calculatedScore;
-                });
+        CreditScore stored = repository
+                .findByDocumentTypeAndDocumentNumber(request.documentType(), normalizedDocumentNumber)
+                .orElse(null);
+        if (stored == null) {
+            int calculatedScore = calculator.calculate(request);
+            repository.save(new CreditScore(request.documentType(), normalizedDocumentNumber, calculatedScore));
+            return calculatedScore;
+        }
+        // The customer was asked for more, so applying again counts the new salary and card count.
+        if (stored.getScore() == CreditScoreCalculator.LOWEST_SCORE) {
+            stored.updateScore(calculator.calculate(request));
+        }
+        return stored.getScore();
     }
 }

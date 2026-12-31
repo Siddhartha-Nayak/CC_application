@@ -49,7 +49,7 @@ class RatingServiceIntegrationTest {
     }
 
     @Test
-    void repeatedRequestsForSameDocumentDoNotCreateDuplicatesAndKeepOriginalScore() {
+    void applyingAgainAfterTheLowestScoreCalculatesANewScoreInTheSameRecord() {
         ScoreRequest firstRequest = new ScoreRequest(
                 DocumentType.PASSPORT, "B7654321", new BigDecimal("49999.99"), 0);
         ScoreRequest secondRequest = new ScoreRequest(
@@ -61,8 +61,23 @@ class RatingServiceIntegrationTest {
         long countAfter = repository.count();
 
         assertThat(firstScore).isEqualTo(50);
-        assertThat(secondScore).isEqualTo(50);
+        assertThat(secondScore).isEqualTo(300);
         assertThat(countAfter).isEqualTo(countBefore + 1);
+        assertThat(repository.findByDocumentTypeAndDocumentNumber(DocumentType.PASSPORT, "B7654321"))
+                .get()
+                .extracting(CreditScore::getScore)
+                .isEqualTo(300);
+    }
+
+    @Test
+    void keepsAnyOtherStoredScoreWhenTheSalaryChanges() {
+        int firstScore = ratingService.getScore(new ScoreRequest(
+                DocumentType.PASSPORT, "B7654322", new BigDecimal("100000"), 0));
+        int secondScore = ratingService.getScore(new ScoreRequest(
+                DocumentType.PASSPORT, "B7654322", new BigDecimal("300000"), 0));
+
+        assertThat(firstScore).isEqualTo(150);
+        assertThat(secondScore).isEqualTo(150);
     }
 
     @Test

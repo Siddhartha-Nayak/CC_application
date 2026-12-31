@@ -109,7 +109,7 @@ Every error has the same body: `{"status", "code", "message", "fieldErrors": [{"
 
 Checked in this order. The first match wins.
 
-1. A stored score exists for this document: return it unchanged.
+1. A stored score exists for this document: return it unchanged. The exception is 50: it only means more documents are needed, so applying again calculates a new score.
 2. 2 or more existing cards: 300.
 3. Salary above 200,000 USD: 500.
 4. Salary from 50,000 to 200,000 USD, both ends included: 150.

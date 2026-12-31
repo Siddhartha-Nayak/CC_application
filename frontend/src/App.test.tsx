@@ -4,7 +4,7 @@ import App from './App'
 
 test.each([
   ['/', 'Apply for a credit card'],
-  ['/result', 'Application result'],
+  ['/result', 'Apply for a credit card'], // No result in memory: back to the form.
   ['/change-pin', 'Change your PIN'],
 ])('%s shows its page and the navigation bar', (path, heading) => {
   render(

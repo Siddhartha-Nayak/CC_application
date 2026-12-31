@@ -1,0 +1,10 @@
+target/
+backend/data/
+node_modules/
+dist/
+.env.local
+.idea/
+.vscode/
+*.iml
+.DS_Store
+PERSON-*.md

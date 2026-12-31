@@ -4,6 +4,7 @@ import { flushSync } from 'react-dom'
 import { useForm, useWatch } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { submitApplication } from '../api/client'
+import { splitFieldErrors } from '../api/fieldErrors'
 import type { ApiError, ApplicationRequest, ApplicationResponse } from '../api/types'
 import {
   applicationSchema,
@@ -13,7 +14,9 @@ import {
   type ApplicationFieldName,
   type ApplicationFormValues,
 } from '../application/applicationSchema'
+import { BlankCard } from '../components/BankCard'
 import { FormField } from '../components/FormField'
+import { SubmitButton } from '../components/SubmitButton'
 import { useApplicationResult } from '../context/applicationResult'
 
 const ALL_FIELDS = STEPS.flatMap((step) => step.fields)
@@ -24,6 +27,7 @@ export function ApplicationPage() {
   const [stepIndex, setStepIndex] = useState(0)
   const [formErrors, setFormErrors] = useState<string[]>([])
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const alertRef = useRef<HTMLDivElement>(null)
   const {
     register,
     control,
@@ -39,9 +43,9 @@ export function ApplicationPage() {
     reValidateMode: 'onSubmit',
     shouldFocusError: false,
   })
-  const [employmentType, documentType] = useWatch({
+  const [fullName, employmentType, documentType] = useWatch({
     control,
-    name: ['employmentType', 'documentType'],
+    name: ['fullName', 'employmentType', 'documentType'],
   })
   const isLastStep = stepIndex === STEPS.length - 1
 
@@ -74,15 +78,12 @@ export function ApplicationPage() {
     if (first) showStep(STEPS.findIndex((step) => step.fields.includes(first)), first)
   }
 
-  function showApiError({ message, fieldErrors }: ApiError) {
-    const known = ALL_FIELDS.filter((name) => fieldErrors.some((error) => error.field === name))
-    const unknown = fieldErrors.filter((error) => !ALL_FIELDS.some((name) => name === error.field))
-    setFormErrors([message, ...unknown.map((error) => error.message)])
-    for (const name of known) {
-      const fieldError = fieldErrors.find((error) => error.field === name)
-      setError(name, { type: 'server', message: fieldError?.message })
-    }
-    showFirstError(known)
+  function showApiError(error: ApiError) {
+    const { fields, messages } = splitFieldErrors(error, ALL_FIELDS)
+    flushSync(() => setFormErrors(messages))
+    alertRef.current?.focus()
+    for (const { name, message } of fields) setError(name, { type: 'server', message })
+    showFirstError(fields.map(({ name }) => name))
   }
 
   async function send(request: ApplicationRequest) {
@@ -93,7 +94,7 @@ export function ApplicationPage() {
       showApiError(error as ApiError) // The API client turns every failure into an ApiError.
       return
     }
-    setResult(response)
+    setResult(response, request.fullName)
     void navigate('/result')
   }
 
@@ -108,29 +109,37 @@ export function ApplicationPage() {
   }
 
   return (
-    <div className="row justify-content-center">
-      <div className="col-md-8 col-lg-6">
+    <div className="screen">
+      <div>
         <h1>Apply for a credit card</h1>
-        <p className="mb-1">
-          Step {stepIndex + 1} of {STEPS.length}
-        </p>
-        <div className="progress mb-4" style={{ height: '0.5rem' }} aria-hidden="true">
-          <div
-            className="progress-bar"
-            style={{ width: `${((stepIndex + 1) / STEPS.length) * 100}%` }}
-          />
-        </div>
+        <ol className="steps">
+          {STEPS.map(({ title }, index) => (
+            <li
+              key={title}
+              className={index < stepIndex ? 'is-done' : undefined}
+              aria-current={index === stepIndex ? 'step' : undefined}
+            >
+              {title}
+            </li>
+          ))}
+        </ol>
         {formErrors.length > 0 && (
-          <div className="alert alert-danger" role="alert">
+          <div className="alert alert-danger" role="alert" ref={alertRef} tabIndex={-1}>
             {formErrors.map((message, index) => (
               <div key={index}>{message}</div>
             ))}
           </div>
         )}
         <form noValidate onSubmit={(event) => void handleFormSubmit(event)}>
-          <h2 className="h4 mb-3" ref={headingRef} tabIndex={-1} style={{ outline: 'none' }}>
-            {STEPS[stepIndex].title}
-          </h2>
+          <div className="d-flex flex-wrap align-items-baseline justify-content-between mb-3">
+            <h2 className="mb-0" ref={headingRef} tabIndex={-1}>
+              {STEPS[stepIndex].title}
+            </h2>
+            <span className="text-body-secondary">
+              Step {stepIndex + 1} of {STEPS.length}
+            </span>
+          </div>
+          <div key={stepIndex} className="step-fields">
           {stepIndex === 0 && (
             <>
               <FormField label="Full name" autoComplete="name" {...field('fullName')} />
@@ -201,6 +210,7 @@ export function ApplicationPage() {
               />
             </>
           )}
+          </div>
           <div className="d-flex justify-content-between mt-4">
             {stepIndex > 0 && (
               <button
@@ -212,14 +222,16 @@ export function ApplicationPage() {
                 Back
               </button>
             )}
-            <button type="submit" className="btn btn-primary ms-auto" disabled={isSubmitting}>
-              {isSubmitting && (
-                <span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />
-              )}
-              {isSubmitting ? 'Sending…' : isLastStep ? 'Submit application' : 'Next'}
-            </button>
+            <SubmitButton
+              label={isLastStep ? 'Submit application' : 'Next'}
+              isSending={isSubmitting}
+            />
           </div>
         </form>
+      </div>
+      <div className="screen-side wide-only">
+        <BlankCard name={fullName} />
+        <p className="text-body-secondary mt-4">A card is issued only if you are approved.</p>
       </div>
     </div>
   )

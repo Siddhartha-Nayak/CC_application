@@ -172,6 +172,7 @@ test('shows the server message for a duplicate application', async () => {
   await fillAll(user)
   await send(user)
   expect(await screen.findByRole('alert')).toHaveTextContent(message)
+  expect(screen.getByRole('alert')).toHaveFocus()
   expect(screen.getByText('Step 3 of 3')).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Submit application' })).toBeEnabled()
 })

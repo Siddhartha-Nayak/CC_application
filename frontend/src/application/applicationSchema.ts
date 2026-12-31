@@ -5,6 +5,11 @@ const DOCUMENT_FORMATS = {
   PAN: { pattern: /^[A-Z]{5}[0-9]{4}[A-Z]$/, help: '5 letters, 4 digits, 1 letter' },
 }
 
+/** For forms that do not ask for the document type. */
+export function isDocumentNumber(value: string): boolean {
+  return Object.values(DOCUMENT_FORMATS).some(({ pattern }) => pattern.test(value))
+}
+
 export function documentHelp(documentType: string): string | undefined {
   return documentType === 'PASSPORT' || documentType === 'PAN'
     ? DOCUMENT_FORMATS[documentType].help

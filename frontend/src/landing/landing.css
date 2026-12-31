@@ -1,0 +1,14 @@
+/* Loaded only with the landing page. Every Tailwind class starts with "tw:", and Tailwind's reset is
+   left out, so nothing here can change the Bootstrap screens. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(tw);
+@import 'tailwindcss/utilities.css' prefix(tw);
+
+@theme {
+  --color-pine: #0a2a22;
+  --color-moss: #0f5c4a;
+  --color-mint: #bfe3d6;
+  --color-sand: #e2cd97;
+  --color-ink: #14231f;
+  --color-soft: #4a5b55;
+  --color-page: #f4f6f5;
+}

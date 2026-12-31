@@ -44,7 +44,7 @@ test('shows its headline, steps and features', async () => {
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
     'Apply for a credit card and get your answer in one sitting',
   )
-  expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(7)
+  expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(9)
 })
 
 test('numbers can be read before they are animated', async () => {

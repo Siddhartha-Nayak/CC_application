@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 540" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2=".6">
+      <stop offset="0" stop-color="#f7e7b4"/>
+      <stop offset=".2" stop-color="#dcbc6c"/>
+      <stop offset=".4" stop-color="#f0d791"/>
+      <stop offset=".62" stop-color="#cba550"/>
+      <stop offset=".8" stop-color="#e2c273"/>
+      <stop offset="1" stop-color="#b88f3e"/>
+    </linearGradient>
+    <filter id="satin" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".7 .01" numOctaves="1" seed="9"/>
+      <feColorMatrix values="0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 0  1.4 0 0 0 -.45"/>
+      <feGaussianBlur stdDeviation=".6 8"/>
+    </filter>
+    <path id="r" d="M258 0L253 11L240 21L221 29L199 35L178 39L163 44L155 49L155 56L163 67L175 82L190 99L203 117L210 134L211 148L203 156L189 159L170 156L148 148L128 140L111 133L100 130L93 133L92 144L93 161L95 183L96 205L93 225L87 240L78 246L65 243L51 232L38 215L26 196L16 178L7 166L0 162L-7 166L-16 178L-26 196L-38 215L-51 232L-65 243L-78 246L-87 240L-93 225L-96 205L-95 183L-93 161L-92 144L-93 133L-100 130L-111 133L-128 140L-148 148L-170 156L-189 159L-203 156L-211 148L-210 134L-203 117L-190 99L-175 82L-163 67L-155 56L-155 49L-163 44L-178 39L-199 35L-221 29L-240 21L-253 11L-258 0L-253 -11L-240 -21L-221 -29L-199 -35L-178 -39L-163 -44L-155 -49L-155 -56L-163 -67L-175 -82L-190 -99L-203 -117L-210 -134L-211 -148L-203 -156L-189 -159L-170 -156L-148 -148L-128 -140L-111 -133L-100 -130L-93 -133L-92 -144L-93 -161L-95 -183L-96 -205L-93 -225L-87 -240L-78 -246L-65 -243L-51 -232L-38 -215L-26 -196L-16 -178L-7 -166L-0 -162L7 -166L16 -178L26 -196L38 -215L51 -232L65 -243L78 -246L87 -240L93 -225L96 -205L95 -183L93 -161L92 -144L93 -133L100 -130L111 -133L128 -140L148 -148L170 -156L189 -159L203 -156L211 -148L210 -134L203 -117L190 -99L175 -82L163 -67L155 -56L155 -49L163 -44L178 -39L199 -35L221 -29L240 -21L253 -11ZM146 0L143 6L136 12L126 17L114 20L103 23L94 25L90 28L90 33L94 39L101 47L108 56L115 66L119 76L119 84L115 88L107 90L97 88L85 85L74 80L64 77L58 75L54 77L53 83L54 93L54 104L54 117L53 128L49 136L44 139L37 138L29 132L22 123L15 112L9 103L4 96L0 94L-4 96L-9 103L-15 112L-22 123L-29 132L-37 138L-44 139L-49 136L-53 128L-54 117L-54 104L-54 93L-53 83L-54 77L-58 75L-64 77L-74 80L-85 85L-97 88L-107 90L-115 88L-119 84L-119 76L-115 67L-108 56L-101 47L-94 39L-90 33L-90 28L-94 25L-103 23L-114 20L-126 17L-136 12L-143 6L-146 0L-143 -6L-136 -12L-126 -17L-114 -20L-103 -23L-94 -25L-90 -28L-90 -33L-94 -39L-101 -47L-108 -56L-115 -67L-119 -76L-119 -84L-115 -88L-107 -90L-97 -88L-85 -85L-74 -80L-64 -77L-58 -75L-54 -77L-53 -83L-53 -93L-54 -104L-54 -117L-53 -128L-49 -136L-44 -139L-37 -138L-29 -132L-22 -123L-15 -112L-9 -103L-4 -96L-0 -94L4 -96L9 -103L15 -112L22 -123L29 -132L37 -138L44 -139L49 -136L53 -128L54 -117L54 -104L53 -93L53 -83L54 -77L58 -75L64 -77L74 -80L85 -85L97 -88L107 -90L115 -88L119 -84L119 -76L115 -66L108 -56L101 -47L94 -39L90 -33L90 -28L94 -25L103 -23L114 -20L126 -17L136 -12L143 -6Z" fill="none"/>
+    <g id="rosette"><use href="#r" transform="rotate(0)"/><use href="#r" transform="rotate(6)"/><use href="#r" transform="rotate(12)"/><use href="#r" transform="rotate(18)"/><use href="#r" transform="rotate(24)"/><use href="#r" transform="rotate(30)"/></g>
+  </defs>
+  <rect width="856" height="540" fill="url(#metal)"/>
+  <rect width="856" height="540" filter="url(#satin)" opacity=".12"/>
+  <!-- Guilloche: one wavy ring drawn six times, each turned a little further. -->
+  <use href="#rosette" x="690" y="271.2" stroke="#fff6d6" stroke-opacity=".3" stroke-width="1.1"/>
+  <use href="#rosette" x="690" y="270" stroke="#5f430c" stroke-opacity=".2" stroke-width="1.1"/>
+</svg>

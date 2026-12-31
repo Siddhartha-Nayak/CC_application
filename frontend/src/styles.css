@@ -15,6 +15,14 @@
   --green-dark: #0a4537;
   --danger: #a3261d;
   --edge: #7b8b85;
+  --pine: #0a2a22;
+
+  /* Type: five sizes. Space: 4, 8, 12, 16, 24, 32, 48, 64 and 96 pixels, and nothing between. */
+  --text-display: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+  --text-headline: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+  --text-title: 1.25rem;
+  --text-lead: 1.125rem;
+  --text-label: 0.875rem;
 
   --bs-body-font-family: 'Figtree', system-ui, sans-serif;
   --bs-body-bg: #f4f6f5;
@@ -142,63 +150,185 @@ body {
 }
 
 .site-header {
+  background: #fff;
+  border-bottom: 1px solid #d5ddd9;
+}
+
+.site-header-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0 1.5rem;
-  padding-block: 0.75rem;
+  gap: 1rem;
+  min-height: 4.5rem;
 }
 
 .site-name {
-  font-size: 1.125rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  font-size: 1.375rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--ink);
   text-decoration: none;
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.site-tagline {
+  display: none;
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 1px solid #c3cec9;
+  font-size: var(--text-label);
+  color: var(--ink-soft);
+}
+
+.site-link.site-link-wide {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .site-link.site-link-wide {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 64rem) {
+  .site-tagline {
+    display: block;
+  }
+}
+
+.credora-mark {
+  height: 0.9em;
+  color: var(--green);
 }
 
 .site-links {
   display: flex;
+  align-items: center;
   gap: 1.5rem;
 }
 
-.site-links a {
+.site-links .btn {
+  --bs-btn-padding-x: 1rem;
+  min-height: 2.75rem;
+}
+
+.site-link {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
+  font-weight: 500;
   color: var(--ink-soft);
   text-decoration: none;
 }
 
-.site-links a:hover {
+.site-link:hover {
   color: var(--ink);
 }
 
-.site-links a.active {
+.site-link.active {
   color: var(--ink);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--green);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.4rem;
+  box-shadow: inset 0 -2px var(--green);
+}
+
+.site-links a {
+  white-space: nowrap;
+}
+
+@media (max-width: 26rem) {
+  .site-header-row {
+    gap: 0.5rem;
+  }
+
+  .site-name {
+    gap: 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  .site-links {
+    gap: 0.5rem;
+  }
+
+  .site-links .btn {
+    --bs-btn-padding-x: 0.75rem;
+  }
 }
 
 .site-footer {
   margin-top: auto;
-  padding-block: 2rem;
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
+  padding-block: 3rem 1.5rem;
+  background: var(--pine);
+  color: #bfe3d6;
+}
+
+.site-footer .site-name,
+.site-footer .credora-mark {
+  color: #fff;
+}
+
+.site-footer-columns {
+  display: grid;
+  gap: 2rem;
+}
+
+.site-footer p {
+  max-width: 20rem;
+  margin: 0.5rem 0 0;
+}
+
+.site-footer h2 {
+  margin: 0 0 0.25rem;
+  font-size: var(--text-label);
+  color: #fff;
+}
+
+.site-footer a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.site-footer a:focus-visible {
+  outline-color: #fff;
+}
+
+.site-footer-note {
+  margin-top: 2rem;
+  font-size: var(--text-label);
+}
+
+@media (min-width: 48rem) {
+  .site-footer-columns {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
 }
 
 h1 {
-  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  font-size: var(--text-headline);
   font-weight: 700;
+  line-height: 1.2;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 h2 {
-  font-size: 1.25rem;
+  font-size: var(--text-title);
   font-weight: 600;
 }
 
@@ -207,7 +337,7 @@ p {
 }
 
 .lead-text {
-  font-size: 1.125rem;
+  font-size: var(--text-lead);
   max-width: 34rem;
 }
 
@@ -226,10 +356,6 @@ p {
   background: #fff;
   border-radius: 1rem;
   padding: 1.5rem;
-}
-
-.panel h2 {
-  font-size: 1.375rem;
 }
 
 .panel > :last-child {
@@ -296,65 +422,128 @@ p {
   font-weight: 600;
 }
 
-/* Bank card. The light comes from the upper left on every finish. */
+/* Bank card. The light comes from the upper left on every finish. Each finish is a drawing in
+   assets/cards. "cqi" is a hundredth of the card's width, so the print grows with the card. */
 
 .bank-card {
   position: relative;
   max-width: 26rem;
-  perspective: 75rem;
+  perspective: 60rem;
+}
+
+.bank-card-tilt {
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--lean-y, 0) * -14deg)) rotateY(calc(var(--lean-x, 0) * 18deg));
 }
 
 .bank-card-face {
+  --rim: #8d999d;
+  position: relative;
   container-type: inline-size;
   aspect-ratio: 1.586;
-  border-radius: 1rem;
+  overflow: clip;
+  border-radius: 4.5% / 7.1%;
+  background: center / 100% 100% no-repeat;
+  /* The cut edge of the card, then its shadow. */
   box-shadow:
-    inset 1px 1px 0 rgb(255 255 255 / 45%),
-    0 2px 4px rgb(20 35 31 / 22%),
-    0 18px 36px -10px rgb(20 35 31 / 32%);
+    0 1px 0 var(--rim),
+    0 2px 0 var(--rim),
+    0 3px 1px rgb(10 25 21 / 35%),
+    0 12px 20px -6px rgb(10 25 21 / 35%),
+    0 32px 48px -16px rgb(10 25 21 / 40%);
+}
+
+/* The bright line where light catches the top edge. */
+.bank-card-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 75%),
+    inset 1px 0 0 rgb(255 255 255 / 30%),
+    inset 0 -1px 0 rgb(0 0 0 / 25%);
+}
+
+/* A soft window reflection. It slides against the lean, as it does on a real card. */
+.bank-card-light {
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(
+    112deg,
+    transparent 34%,
+    rgb(255 255 255 / 10%) 40%,
+    rgb(255 255 255 / 26%) 47%,
+    rgb(255 255 255 / 14%) 52%,
+    transparent 53%,
+    transparent 56%,
+    rgb(255 255 255 / 10%) 58%,
+    transparent 62%
+  );
+  transform: translateX(calc(-12% + var(--lean-x, 0) * -45%));
+  pointer-events: none;
 }
 
 .bank-card-print {
+  position: relative;
   height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 6cqi;
-  font-size: max(0.875rem, 4.2cqi);
+  font-size: max(0.75rem, 4cqi);
+  font-weight: 500;
   line-height: 1.25;
 }
 
-.bank-card-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  font-weight: 600;
+.bank-card-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: 5.6cqi;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
-.bank-card-type {
-  font-size: 1.25em;
-  font-weight: 700;
+.bank-card .credora-mark {
+  color: inherit;
+}
+
+.bank-card-contacts {
+  display: flex;
+  align-items: center;
+  gap: 3cqi;
 }
 
 .bank-card-chip {
-  width: 12cqi;
-  aspect-ratio: 1.3;
-  border-radius: 1.6cqi;
-  background:
-    linear-gradient(#6d5a2c, #6d5a2c) 33% 50% / 1px 100% no-repeat,
-    linear-gradient(#6d5a2c, #6d5a2c) 67% 50% / 1px 100% no-repeat,
-    linear-gradient(#6d5a2c, #6d5a2c) 50% 50% / 100% 1px no-repeat,
-    linear-gradient(135deg, #f0dfae, #c9ac64);
-  box-shadow: inset 0 0 0 1px #6d5a2c;
+  width: 13cqi;
+  filter: drop-shadow(0 1px 0 rgb(255 255 255 / 35%));
 }
 
+.bank-card-waves {
+  width: 5cqi;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Raised: light on the upper left of each digit, shade on the lower right. */
 .bank-card-number {
-  font-size: 6.6cqi;
-  font-weight: 500;
+  margin: 0;
+  font-size: 7cqi;
+  font-weight: 600;
+  letter-spacing: 0.03em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  margin: 0 0 0.25em;
+  text-shadow: var(--raised);
+}
+
+.bank-card-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 /* Keeps a very long name on the card. */
@@ -369,28 +558,36 @@ p {
   overflow-wrap: anywhere;
 }
 
+.bank-card-type {
+  font-size: 5.6cqi;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
 .finish-blank {
+  --rim: #a9b7b1;
   color: var(--ink);
-  background: linear-gradient(135deg, #e9eeec, #d3dcd8);
+  background-image: url('./assets/cards/blank.svg');
 }
 
 .finish-platinum {
-  color: #17201f;
-  background:
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 10%) 0 1px, transparent 1px 3px),
-    linear-gradient(120deg, #dde1e2, #b3babc 45%, #c8cecf 60%, #a5adb0);
+  --raised: -0.5px -0.5px 0 rgb(255 255 255 / 85%), 0.5px 1px 1px rgb(30 40 44 / 45%);
+  color: #1b2427;
+  background-image: url('./assets/cards/platinum.svg');
 }
 
 .finish-gold {
-  color: #2a2008;
-  background:
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 8%) 0 1px, transparent 1px 3px),
-    linear-gradient(120deg, #e2cd97, #c2a561 45%, #d3ba7e 60%, #b89a55);
+  --rim: #8a6420;
+  --raised: -0.5px -0.5px 0 rgb(255 246 214 / 85%), 0.5px 1px 1px rgb(70 46 5 / 50%);
+  color: #2c1f04;
+  background-image: url('./assets/cards/gold.svg');
 }
 
 .finish-visa {
-  color: #fff;
-  background: linear-gradient(135deg, #24509b, #14336d 55%, #0f2857);
+  --rim: #06102b;
+  --raised: -0.5px -0.5px 0 rgb(255 255 255 / 60%), 0.5px 1.5px 1px rgb(0 0 0 / 70%);
+  color: #eaf1ff;
+  background-image: url('./assets/cards/visa.svg');
 }
 
 .card-details {
@@ -418,6 +615,11 @@ p {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .bank-card-tilt,
+  .bank-card-light {
+    transition: transform 250ms ease-out;
+  }
+
   .step-fields {
     animation: step-in 220ms ease-out;
   }
@@ -443,6 +645,10 @@ p {
   *,
   ::before {
     transition: none !important;
+  }
+
+  .bank-card-tilt {
+    transform: none;
   }
 
   .spinner-border {

@@ -1,7 +1,5 @@
 import { motion, type Variants } from 'motion/react'
 import type { ReactNode } from 'react'
-import { FINISHES } from '../components/finishes'
-import { CARD_NAMES } from '../components/cardNames'
 import { Reveal, RevealItem, SpotlightCard } from './motionKit'
 import { SETTLE } from './springs'
 
@@ -50,38 +48,6 @@ function Workflow() {
         </div>
       ))}
     </div>
-  )
-}
-
-// Limits from the decision table in the README.
-const CARDS = [
-  { cardType: 'VISA', limit: '$10,000' },
-  { cardType: 'GOLD', limit: '$20,000' },
-  { cardType: 'PLATINUM', limit: '$40,000' },
-] as const
-
-function CardLimits() {
-  return (
-    <ul className="tw:m-0 tw:grid tw:list-none tw:grid-cols-3 tw:gap-3 tw:p-0 tw:sm:gap-6">
-      {CARDS.map(({ cardType, limit }, index) => {
-        const transition = { ...SETTLE, delay: index * 0.12 }
-        return (
-          <li key={cardType}>
-            <motion.div
-              aria-hidden="true"
-              className={`bank-card-face tw:rounded-lg! ${FINISHES[cardType]}`}
-              variants={{
-                hidden: { y: 36, rotate: -8 },
-                play: { y: 0, rotate: 0, transition },
-                replay: { y: [-14, 0], rotate: 0, transition },
-              }}
-            />
-            <div className="tw:mt-4 tw:text-soft">{CARD_NAMES[cardType]}</div>
-            <div className="tw:text-xl tw:font-semibold tw:tabular-nums tw:sm:text-2xl">{limit}</div>
-          </li>
-        )
-      })}
-    </ul>
   )
 }
 
@@ -150,27 +116,21 @@ const FEATURES: { title: string; text: string; visual: ReactNode; wide?: boolean
     text: 'Changing your PIN adds an entry to the audit log. The PIN itself is never in it.',
     visual: <AuditLog />,
   },
-  {
-    title: 'Three cards, three limits',
-    text: 'Your credit score decides which one you can get.',
-    visual: <CardLimits />,
-    wide: true,
-  },
 ]
 
 export function FeatureGrid() {
   return (
-    <section className="page-width tw:py-20 tw:lg:py-28">
-      <Reveal className="tw:grid tw:gap-5 tw:lg:grid-cols-3" viewport={{ once: true, amount: 0.1 }}>
-        <RevealItem className="tw:lg:col-span-3">
-          <h2 className="tw:mb-4 tw:text-3xl tw:font-bold tw:lg:text-5xl">What happens to your application</h2>
+    <section className="page-width tw:py-16 tw:lg:py-24">
+      <Reveal className="tw:grid tw:gap-4 tw:lg:grid-cols-2" viewport={{ once: true, amount: 0.1 }}>
+        <RevealItem className="tw:lg:col-span-2">
+          <h2 className="section-heading tw:mb-4">What happens to your application</h2>
         </RevealItem>
         {FEATURES.map(({ title, text, visual, wide }) => (
           <RevealItem key={title} className={wide ? 'tw:lg:col-span-2' : undefined}>
             <SpotlightCard>
               <div className="tw:relative tw:flex tw:min-h-36 tw:flex-col tw:justify-center">{visual}</div>
               <div className="tw:relative">
-                <h3 className="tw:text-2xl tw:font-semibold">{title}</h3>
+                <h3 className="tw:text-xl tw:font-semibold">{title}</h3>
                 <p className="tw:m-0 tw:max-w-md">{text}</p>
               </div>
             </SpotlightCard>

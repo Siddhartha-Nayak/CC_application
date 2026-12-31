@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 540" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2=".55">
+      <stop offset="0" stop-color="#e9edee"/>
+      <stop offset=".18" stop-color="#cbd1d4"/>
+      <stop offset=".36" stop-color="#e3e8ea"/>
+      <stop offset=".55" stop-color="#b9c1c5"/>
+      <stop offset=".74" stop-color="#d5dbde"/>
+      <stop offset="1" stop-color="#a5aeb3"/>
+    </linearGradient>
+    <filter id="brushed" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".004 .9" numOctaves="1" seed="4"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.4 0 0 0 -.45"/>
+      <feGaussianBlur stdDeviation="6 .5"/>
+    </filter>
+    <g id="rings" fill="none">
+      <circle r="90"/><circle r="112"/><circle r="134"/><circle r="156"/><circle r="178"/><circle r="200"/>
+      <circle r="222"/><circle r="244"/><circle r="266"/><circle r="288"/><circle r="310"/><circle r="332"/>
+      <circle r="354"/><circle r="376"/><circle r="398"/><circle r="420"/><circle r="442"/><circle r="464"/>
+    </g>
+  </defs>
+  <rect width="856" height="540" fill="url(#metal)"/>
+  <rect width="856" height="540" filter="url(#brushed)" opacity=".16"/>
+  <!-- Engraved: a dark line with a light line just below it. -->
+  <use href="#rings" x="860" y="561.4" stroke="#fff" stroke-opacity=".35" stroke-width="1.4"/>
+  <use href="#rings" x="860" y="560" stroke="#3d484c" stroke-opacity=".2" stroke-width="1.4"/>
+</svg>

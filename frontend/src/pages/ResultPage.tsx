@@ -3,6 +3,7 @@ import { Link, Navigate } from 'react-router-dom'
 import type { ApplicationResponse, ApplicationStatus } from '../api/types'
 import { IssuedCard } from '../components/BankCard'
 import { CARD_NAMES } from '../components/cardNames'
+import { formatUsd } from '../components/formatUsd'
 import { useApplicationResult } from '../context/applicationResult'
 
 const OUTCOMES: Record<ApplicationStatus, { title: string; message: string }> = {
@@ -21,12 +22,6 @@ const OUTCOMES: Record<ApplicationStatus, { title: string; message: string }> = 
       'Thank you for applying. We are sorry, but we cannot offer you a credit card at this time.',
   },
 }
-
-const usd = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  minimumFractionDigits: 0,
-})
 
 // Says only what the score led to. The response does not say how the score was reached.
 function explainScore({ status, cardType }: ApplicationResponse): string {
@@ -82,7 +77,7 @@ function Result({ result, name }: { result: ApplicationResponse; name?: string }
             <dl className="card-details">
               <div>
                 <dt>Credit limit</dt>
-                <dd>{usd.format(creditLimitUsd)}</dd>
+                <dd>{formatUsd(creditLimitUsd)}</dd>
               </div>
               <div>
                 <dt>First-time PIN</dt>

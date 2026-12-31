@@ -1,0 +1,70 @@
+package test.java.com.squad.creditcard.card;
+
+import com.squad.creditcard.card.CardDecision;
+import com.squad.creditcard.card.CardType;
+import com.squad.creditcard.card.Decision;
+import com.squad.creditcard.card.DecisionRules;
+import org.junit.jupiter.api.Test;
+
+import java.math.BigDecimal;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class DecisionRulesTest {
+
+    private final DecisionRules rules = new DecisionRules();
+
+    @Test
+    void shouldApprovePlatinum() {
+        CardDecision result = rules.evaluate(650);
+
+        assertEquals(Decision.APPROVED, result.decision());
+        assertEquals(CardType.PLATINUM, result.cardType());
+        assertEquals(new BigDecimal("40000"), result.creditLimitUsd());
+    }
+
+    @Test
+    void shouldApproveGold() {
+        CardDecision result = rules.evaluate(499);
+
+        assertEquals(Decision.APPROVED, result.decision());
+        assertEquals(CardType.GOLD, result.cardType());
+        assertEquals(new BigDecimal("20000"), result.creditLimitUsd());
+    }
+
+    @Test
+    void shouldApproveVisa() {
+        CardDecision result = rules.evaluate(299);
+
+        assertEquals(Decision.APPROVED, result.decision());
+        assertEquals(CardType.VISA, result.cardType());
+        assertEquals(new BigDecimal("10000"), result.creditLimitUsd());
+    }
+
+    @Test
+    void shouldRequireDocuments() {
+        CardDecision result = rules.evaluate(149);
+
+        assertEquals(Decision.DOCUMENTS_REQUIRED, result.decision());
+        assertNull(result.cardType());
+        assertNull(result.creditLimitUsd());
+    }
+
+    @Test
+    void shouldRejectApplication() {
+        CardDecision result = rules.evaluate(49);
+
+        assertEquals(Decision.REJECTED, result.decision());
+        assertNull(result.cardType());
+        assertNull(result.creditLimitUsd());
+    }
+
+    @Test
+    void shouldHandleBoundaryScores() {
+        assertEquals(Decision.APPROVED, rules.evaluate(500).decision());
+        assertEquals(Decision.APPROVED, rules.evaluate(300).decision());
+        assertEquals(Decision.APPROVED, rules.evaluate(150).decision());
+        assertEquals(Decision.DOCUMENTS_REQUIRED, rules.evaluate(50).decision());
+        assertEquals(Decision.REJECTED, rules.evaluate(0).decision());
+    }
+}

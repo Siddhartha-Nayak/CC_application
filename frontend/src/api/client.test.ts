@@ -1,5 +1,6 @@
 import axios, { AxiosError, type AxiosResponse } from 'axios'
-import { changePin } from './client'
+import { changePin, submitApplication } from './client'
+import type { ApplicationRequest } from './types'
 
 const request = {
   cardNumber: '4000000000000002',
@@ -16,6 +17,31 @@ function failWith(response?: Partial<AxiosResponse>) {
 }
 
 afterEach(() => vi.restoreAllMocks())
+
+test('sends an application to the server and returns its decision', async () => {
+  const application: ApplicationRequest = {
+    fullName: 'Priya Nair',
+    dateOfBirth: '1995-05-20',
+    email: 'priya@example.com',
+    phone: '+919876500000',
+    employmentType: 'SALARIED',
+    employerName: 'Example Ltd',
+    annualSalaryUsd: 60_000,
+    existingCardCount: 0,
+    documentType: 'PASSPORT',
+    documentNumber: 'A1234567',
+  }
+  const decision = { status: 'APPROVED', score: 150 }
+  const post = vi.spyOn(axios, 'post').mockResolvedValue({ data: decision })
+  await expect(submitApplication(application)).resolves.toEqual(decision)
+  expect(post).toHaveBeenCalledWith('/api/applications', application)
+})
+
+test('sends a PIN change to the server', async () => {
+  const post = vi.spyOn(axios, 'post').mockResolvedValue({ data: '' })
+  await expect(changePin(request)).resolves.toBeUndefined()
+  expect(post).toHaveBeenCalledWith('/api/cards/pin', request)
+})
 
 test('passes on the error body sent by the server', async () => {
   const body = {

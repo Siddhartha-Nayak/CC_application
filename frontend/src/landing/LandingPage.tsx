@@ -26,7 +26,7 @@ const BUILT_WITH = [
   'Bootstrap',
   'Java',
   'Spring Boot',
-  'H2',
+  'PostgreSQL',
   'JUnit',
   'Vitest',
 ]

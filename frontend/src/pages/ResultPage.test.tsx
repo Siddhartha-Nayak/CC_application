@@ -10,12 +10,12 @@ const approved: ApplicationResponse = {
   status: 'APPROVED',
   score: 742,
   cardType: 'PLATINUM',
-  creditLimitInr: 400_000,
+  creditLimitUsd: 40_000,
   cardNumber: '4000123456789017',
   firstTimePin: '0482',
 }
 
-const noCard = { cardType: null, creditLimitInr: null, cardNumber: null, firstTimePin: null }
+const noCard = { cardType: null, creditLimitUsd: null, cardNumber: null, firstTimePin: null }
 
 function renderResult(result: ApplicationResponse | null) {
   render(
@@ -37,7 +37,7 @@ test('an approved application shows the card, the PIN and the score', () => {
   expect(screen.getByRole('heading', { level: 1 })).toHaveFocus()
   const card = screen.getByRole('region', { name: 'Your new card' })
   expect(card).toHaveTextContent('Platinum')
-  expect(card).toHaveTextContent('₹4,00,000')
+  expect(card).toHaveTextContent('$40,000')
   expect(screen.getByText('4000 1234 5678 9017')).toBeInTheDocument()
   expect(screen.getByText('0482')).toBeInTheDocument()
   expect(screen.getByText(/shown only once/)).toBeInTheDocument()

@@ -160,9 +160,9 @@ class PinChangeTest {
     void aCustomerCanApplyAndThenChangeThePin(CapturedOutput output) throws Exception {
         String document = "F7654321";
         String response = body(send("/api/applications", Map.of(
-                "fullName", "Priya Nair", "dateOfBirth", "1995-05-20", "email", "test@example.com",
+                "fullName", "Test User", "dateOfBirth", "1995-05-20", "email", "test@example.com",
                 "phone", "9876543210", "employmentType", "SALARIED", "employerName", "Sample Ltd",
-                "annualSalaryInr", 2500000, "existingCardCount", 0,
+                "annualSalaryUsd", 250000, "existingCardCount", 0,
                 "documentType", "PASSPORT", "documentNumber", document))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.cardType").value("PLATINUM")));

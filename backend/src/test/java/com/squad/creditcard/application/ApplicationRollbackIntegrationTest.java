@@ -61,13 +61,13 @@ class ApplicationRollbackIntegrationTest {
                 .thenThrow(new RuntimeException("Simulated internal downstream failure secret-detail-123"));
 
         Map<String, Object> payload = new LinkedHashMap<>();
-        payload.put("fullName", "Arjun Mehta");
+        payload.put("fullName", "Rollback Applicant");
         payload.put("dateOfBirth", LocalDate.now().minusYears(30).toString());
         payload.put("email", "rollback@example.com");
         payload.put("phone", "9876543210");
         payload.put("employmentType", EmploymentType.SALARIED.name());
         payload.put("employerName", "Rollback Corp");
-        payload.put("annualSalaryInr", new BigDecimal("2500000"));
+        payload.put("annualSalaryUsd", new BigDecimal("250000"));
         payload.put("existingCardCount", 0);
         payload.put("documentType", DocumentType.PASSPORT.name());
         payload.put("documentNumber", freshPassport);

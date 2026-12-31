@@ -17,11 +17,11 @@ public class DecisionRules {
 
     private static final List<Rule> RULES = List.of(
             new Rule(score -> score >= 500, Decision.APPROVED,
-                    CardType.PLATINUM, new BigDecimal("400000")),
+                    CardType.PLATINUM, new BigDecimal("40000")),
             new Rule(score -> score >= 300, Decision.APPROVED,
-                    CardType.GOLD, new BigDecimal("200000")),
+                    CardType.GOLD, new BigDecimal("20000")),
             new Rule(score -> score >= 150, Decision.APPROVED,
-                    CardType.VISA, new BigDecimal("100000")),
+                    CardType.VISA, new BigDecimal("10000")),
             new Rule(score -> score >= 50, Decision.DOCUMENTS_REQUIRED,
                     null, null),
             new Rule(score -> true, Decision.REJECTED,

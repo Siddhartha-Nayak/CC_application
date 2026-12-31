@@ -1,13 +1,13 @@
 import { applicationSchema, isAdult } from './applicationSchema'
 
 const valid = {
-  fullName: 'Priya Nair',
+  fullName: 'Test Customer',
   dateOfBirth: '1990-01-01',
   email: 'test@example.com',
   phone: '+1234567890',
   employmentType: 'SALARIED',
   employerName: 'Example Ltd',
-  annualSalaryInr: '600000.50',
+  annualSalaryUsd: '60000.50',
   existingCardCount: '0',
   documentType: 'PASSPORT',
   documentNumber: 'A1234567',
@@ -21,7 +21,7 @@ function errorFields(changes: Partial<typeof valid>) {
 test('turns valid text into the API request', () => {
   expect(applicationSchema.parse({ ...valid, documentNumber: ' a1234567 ' })).toEqual({
     ...valid,
-    annualSalaryInr: 600000.5,
+    annualSalaryUsd: 60000.5,
     existingCardCount: 0,
   })
 })
@@ -59,7 +59,7 @@ test.each([
   ['phone', ['1234567890', '+123456789012345'], ['', '123456789', '1234567890123456', '12345-67890']],
   ['employmentType', ['SALARIED', 'SELF_EMPLOYED'], ['', 'OTHER']],
   ['documentType', ['PASSPORT'], ['', 'OTHER']],
-  ['annualSalaryInr', ['0', '10000000', '1.25'], ['', '-1', '10000000.01', '1.255', '1e5', '50,000']],
+  ['annualSalaryUsd', ['0', '10000000', '1.25'], ['', '-1', '10000000.01', '1.255', '1e5', '50,000']],
   ['existingCardCount', ['0', '20'], ['', '-1', '21', '1.5']],
 ])('%s follows its rule', (field, accepted, refused) => {
   for (const value of accepted) expect([value, errorFields({ [field]: value })]).toEqual([value, []])

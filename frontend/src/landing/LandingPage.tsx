@@ -1,7 +1,7 @@
 import { MotionConfig } from 'motion/react'
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { formatInr } from '../components/formatInr'
+import { formatUsd } from '../components/formatUsd'
 import { CardRange } from './CardRange'
 import { FeatureGrid } from './FeatureGrid'
 import { Hero } from './HeroCards'
@@ -33,7 +33,7 @@ const BUILT_WITH = [
 
 // All from the business rules in the README.
 const NUMBERS: { value: number; label: string; format?: (value: number) => string }[] = [
-  { value: 400_000, label: 'highest credit limit', format: formatInr },
+  { value: 40_000, label: 'highest credit limit', format: formatUsd },
   { value: 3, label: 'card types: Visa, Gold and Platinum' },
   { value: 3, label: 'steps in the application form' },
   { value: 3, label: 'failed attempts before a PIN change locks' },
@@ -70,7 +70,7 @@ export function LandingPage() {
           </RevealItem>
           <RevealItem>
             <ul className="hero-facts">
-              <li>Limits up to ₹4,00,000</li>
+              <li>Limits up to $40,000</li>
               <li>PAN or passport accepted</li>
               <li>You choose your own PIN</li>
             </ul>

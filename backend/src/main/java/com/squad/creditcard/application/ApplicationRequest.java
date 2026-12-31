@@ -44,7 +44,7 @@ public record ApplicationRequest(
         @DecimalMin(value = "0", message = "Annual salary must be at least 0")
         @DecimalMax(value = "10000000", message = "Annual salary must not exceed 10,000,000")
         @Digits(integer = 8, fraction = 2, message = "Annual salary must have at most 2 decimal places")
-        BigDecimal annualSalaryInr,
+        BigDecimal annualSalaryUsd,
 
         @NotNull(message = "Existing card count is required")
         @Min(value = 0, message = "Existing card count must be at least 0")

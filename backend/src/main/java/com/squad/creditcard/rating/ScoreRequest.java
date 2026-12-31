@@ -4,4 +4,4 @@ import com.squad.creditcard.common.DocumentType;
 import java.math.BigDecimal;
 
 public record ScoreRequest(DocumentType documentType, String documentNumber,
-                           BigDecimal annualSalaryInr, int existingCardCount) {}
+                           BigDecimal annualSalaryUsd, int existingCardCount) {}

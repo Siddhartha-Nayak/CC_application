@@ -2,13 +2,13 @@ import { calculateScore, changePin, decide, submitApplication } from './mock'
 import type { ApplicationRequest } from './types'
 
 const request: ApplicationRequest = {
-  fullName: 'Priya Nair',
+  fullName: 'Test Customer',
   dateOfBirth: '1990-01-01',
   email: 'test@example.com',
-  phone: '+919876500000',
+  phone: '+10000000000',
   employmentType: 'SALARIED',
   employerName: 'Example Ltd',
-  annualSalaryInr: 600_000,
+  annualSalaryUsd: 60_000,
   existingCardCount: 0,
   documentType: 'PASSPORT',
   documentNumber: 'A1234567',
@@ -32,29 +32,29 @@ function passesLuhn(cardNumber: string) {
 
 test.each([
   [0, 2, 300],
-  [2_500_000, 2, 300],
-  [2_500_000, 1, 500],
-  [2_000_000.01, 0, 500],
-  [2_000_000, 0, 150],
-  [500_000, 0, 150],
-  [499_999.99, 0, 50],
+  [250_000, 2, 300],
+  [250_000, 1, 500],
+  [200_000.01, 0, 500],
+  [200_000, 0, 150],
+  [50_000, 0, 150],
+  [49_999.99, 0, 50],
   [0, 0, 50],
-])('salary %d with %d cards scores %d', (annualSalaryInr, existingCardCount, score) => {
-  expect(calculateScore({ annualSalaryInr, existingCardCount })).toBe(score)
+])('salary %d with %d cards scores %d', (annualSalaryUsd, existingCardCount, score) => {
+  expect(calculateScore({ annualSalaryUsd, existingCardCount })).toBe(score)
 })
 
 test.each([
-  [501, 'APPROVED', 'PLATINUM', 400_000],
-  [500, 'APPROVED', 'PLATINUM', 400_000],
-  [499, 'APPROVED', 'GOLD', 200_000],
-  [300, 'APPROVED', 'GOLD', 200_000],
-  [299, 'APPROVED', 'VISA', 100_000],
-  [150, 'APPROVED', 'VISA', 100_000],
+  [501, 'APPROVED', 'PLATINUM', 40_000],
+  [500, 'APPROVED', 'PLATINUM', 40_000],
+  [499, 'APPROVED', 'GOLD', 20_000],
+  [300, 'APPROVED', 'GOLD', 20_000],
+  [299, 'APPROVED', 'VISA', 10_000],
+  [150, 'APPROVED', 'VISA', 10_000],
   [149, 'DOCUMENTS_REQUIRED', null, null],
   [50, 'DOCUMENTS_REQUIRED', null, null],
   [49, 'REJECTED', null, null],
-])('score %d gives %s, card %s, limit %s', (score, status, cardType, creditLimitInr) => {
-  expect(decide(score)).toEqual({ status, cardType, creditLimitInr })
+])('score %d gives %s, card %s, limit %s', (score, status, cardType, creditLimitUsd) => {
+  expect(decide(score)).toEqual({ status, cardType, creditLimitUsd })
 })
 
 test('an approved application gets a valid card number and the mock PIN', async () => {
@@ -65,11 +65,11 @@ test('an approved application gets a valid card number and the mock PIN', async 
 })
 
 test('an application that is not approved gets no card details', async () => {
-  const response = await submitApplication({ ...request, annualSalaryInr: 100_000 })
+  const response = await submitApplication({ ...request, annualSalaryUsd: 10_000 })
   expect(response).toMatchObject({
     status: 'DOCUMENTS_REQUIRED',
     cardType: null,
-    creditLimitInr: null,
+    creditLimitUsd: null,
     cardNumber: null,
     firstTimePin: null,
   })

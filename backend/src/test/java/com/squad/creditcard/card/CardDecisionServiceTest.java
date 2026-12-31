@@ -30,13 +30,13 @@ class CardDecisionServiceTest {
     private CardNumberGenerator numbers;
 
     @ParameterizedTest
-    @CsvSource({"650, PLATINUM, 400000", "300, GOLD, 200000", "150, VISA, 100000"})
+    @CsvSource({"650, PLATINUM, 40000", "300, GOLD, 20000", "150, VISA, 10000"})
     void approvedScoreCreatesOneCardWithAHashedPin(int score, CardType type, String limit) {
         CardDecision decision = service.decide(request(score));
 
         assertThat(decision.decision()).isEqualTo(Decision.APPROVED);
         assertThat(decision.cardType()).isEqualTo(type);
-        assertThat(decision.creditLimitInr()).isEqualByComparingTo(limit);
+        assertThat(decision.creditLimitUsd()).isEqualByComparingTo(limit);
         assertThat(decision.firstTimePin()).matches("[0-9]{4}");
 
         assertThat(cards.findAll()).singleElement().satisfies(card -> {

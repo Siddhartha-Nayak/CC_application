@@ -8,9 +8,9 @@ import { SETTLE } from './springs'
 
 // Limits from the decision table in the README.
 const CARDS: { cardType: CardType; limit: string }[] = [
-  { cardType: 'PLATINUM', limit: '₹4,00,000' },
-  { cardType: 'GOLD', limit: '₹2,00,000' },
-  { cardType: 'VISA', limit: '₹1,00,000' },
+  { cardType: 'PLATINUM', limit: '$40,000' },
+  { cardType: 'GOLD', limit: '$20,000' },
+  { cardType: 'VISA', limit: '$10,000' },
 ]
 
 // Where a card floats, from the front one to the back one.

@@ -28,7 +28,7 @@ class RatingServiceIntegrationTest {
         int demoHighScore = ratingService.getScore(new ScoreRequest(
                 DocumentType.PASSPORT, "S0000650", new BigDecimal("1000"), 0));
         int demoLowScore = ratingService.getScore(new ScoreRequest(
-                DocumentType.PASSPORT, "S0000020", new BigDecimal("5000000"), 0));
+                DocumentType.PASSPORT, "S0000020", new BigDecimal("500000"), 0));
 
         assertThat(demoHighScore).isEqualTo(650);
         assertThat(demoLowScore).isEqualTo(20);
@@ -37,7 +37,7 @@ class RatingServiceIntegrationTest {
     @Test
     void persistsNewlyCalculatedScoreInDatabase() {
         ScoreRequest request = new ScoreRequest(
-                DocumentType.PAN, "ABCDE1234F", new BigDecimal("2500000"), 1);
+                DocumentType.PAN, "ABCDE1234F", new BigDecimal("250000"), 1);
 
         int score = ratingService.getScore(request);
 
@@ -51,9 +51,9 @@ class RatingServiceIntegrationTest {
     @Test
     void repeatedRequestsForSameDocumentDoNotCreateDuplicatesAndKeepOriginalScore() {
         ScoreRequest firstRequest = new ScoreRequest(
-                DocumentType.PASSPORT, "B7654321", new BigDecimal("499999.99"), 0);
+                DocumentType.PASSPORT, "B7654321", new BigDecimal("49999.99"), 0);
         ScoreRequest secondRequest = new ScoreRequest(
-                DocumentType.PASSPORT, "B7654321", new BigDecimal("3000000"), 2);
+                DocumentType.PASSPORT, "B7654321", new BigDecimal("300000"), 2);
 
         long countBefore = repository.count();
         int firstScore = ratingService.getScore(firstRequest);

@@ -33,8 +33,8 @@ public class CardApplication {
     @Column(name = "employer_name", nullable = false, length = 100)
     private String employerName;
 
-    @Column(name = "annual_salary_inr", nullable = false, precision = 12, scale = 2)
-    private BigDecimal annualSalaryInr;
+    @Column(name = "annual_salary_usd", nullable = false, precision = 12, scale = 2)
+    private BigDecimal annualSalaryUsd;
 
     @Column(name = "existing_card_count", nullable = false)
     private int existingCardCount;
@@ -53,13 +53,13 @@ public class CardApplication {
     }
 
     public CardApplication(UUID id, Customer customer, EmploymentType employmentType,
-                           String employerName, BigDecimal annualSalaryInr,
+                           String employerName, BigDecimal annualSalaryUsd,
                            int existingCardCount, int score, Decision status) {
         this.id = id;
         this.customer = customer;
         this.employmentType = employmentType;
         this.employerName = employerName;
-        this.annualSalaryInr = annualSalaryInr;
+        this.annualSalaryUsd = annualSalaryUsd;
         this.existingCardCount = existingCardCount;
         this.score = score;
         this.status = status;
@@ -89,8 +89,8 @@ public class CardApplication {
         return employerName;
     }
 
-    public BigDecimal getAnnualSalaryInr() {
-        return annualSalaryInr;
+    public BigDecimal getAnnualSalaryUsd() {
+        return annualSalaryUsd;
     }
 
     public int getExistingCardCount() {

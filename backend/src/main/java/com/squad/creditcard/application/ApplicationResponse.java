@@ -11,7 +11,7 @@ public record ApplicationResponse(
         Decision status,
         int score,
         CardType cardType,
-        BigDecimal creditLimitInr,
+        BigDecimal creditLimitUsd,
         String cardNumber,
         String firstTimePin
 ) {
@@ -22,7 +22,7 @@ public record ApplicationResponse(
                 application.getStatus(),
                 application.getScore(),
                 approved ? cardDecision.cardType() : null,
-                approved ? cardDecision.creditLimitInr() : null,
+                approved ? cardDecision.creditLimitUsd() : null,
                 approved ? cardDecision.cardNumber() : null,
                 approved ? cardDecision.firstTimePin() : null
         );
@@ -34,6 +34,6 @@ public record ApplicationResponse(
                 + ", status=" + status
                 + ", score=" + score
                 + ", cardType=" + cardType
-                + ", creditLimitInr=" + creditLimitInr + "]";
+                + ", creditLimitUsd=" + creditLimitUsd + "]";
     }
 }

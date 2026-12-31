@@ -46,12 +46,12 @@ class DefaultCardDecisionService implements CardDecisionService {
         String cardNumber = newCardNumber();
         String firstTimePin = pinGenerator.generate();
         CreditCard card = cardRepository.save(new CreditCard(request, cardNumber,
-                outcome.cardType(), outcome.creditLimitInr(), pinEncoder.encode(firstTimePin)));
+                outcome.cardType(), outcome.creditLimitUsd(), pinEncoder.encode(firstTimePin)));
         auditRepository.save(new CardAudit(card, CardEvent.CARD_ISSUED));
         log.info("Issued card id={} type={}", card.getId(), card.getCardType());
 
         // The only time the plain PIN leaves this class. Only its hash is stored.
-        return new CardDecision(outcome.decision(), outcome.cardType(), outcome.creditLimitInr(),
+        return new CardDecision(outcome.decision(), outcome.cardType(), outcome.creditLimitUsd(),
                 cardNumber, firstTimePin);
     }
 

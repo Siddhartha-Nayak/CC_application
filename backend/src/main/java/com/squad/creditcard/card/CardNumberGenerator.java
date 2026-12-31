@@ -1,7 +1,9 @@
 package com.squad.creditcard.card;
 
 import java.security.SecureRandom;
+import org.springframework.stereotype.Component;
 
+@Component
 public class CardNumberGenerator {
 
     private final SecureRandom secureRandom = new SecureRandom();

@@ -63,12 +63,12 @@ class ApplicationIntegrationTest {
     @Test
     void validApplicationReturns201AndPersistsCustomerAndApplication() throws Exception {
         CardDecision stubbedDecision = new CardDecision(
-                Decision.APPROVED, CardType.PLATINUM, new BigDecimal("40000"),
+                Decision.APPROVED, CardType.PLATINUM, new BigDecimal("400000"),
                 "4111111111110001", "1234");
         when(cardDecisionService.decide(any(CardRequest.class))).thenReturn(stubbedDecision);
 
         Map<String, Object> payload = validPayload(DocumentType.PASSPORT, "Z1000001");
-        payload.put("annualSalaryUsd", new BigDecimal("250000"));
+        payload.put("annualSalaryInr", new BigDecimal("2500000"));
         payload.put("existingCardCount", 0);
 
         MvcResult result = mockMvc.perform(post("/api/applications")
@@ -78,7 +78,7 @@ class ApplicationIntegrationTest {
                 .andExpect(jsonPath("$.status").value("APPROVED"))
                 .andExpect(jsonPath("$.score").value(500))
                 .andExpect(jsonPath("$.cardType").value("PLATINUM"))
-                .andExpect(jsonPath("$.creditLimitUsd").value(40000))
+                .andExpect(jsonPath("$.creditLimitInr").value(400000))
                 .andExpect(jsonPath("$.cardNumber").value("4111111111110001"))
                 .andExpect(jsonPath("$.firstTimePin").value("1234"))
                 .andReturn();
@@ -89,7 +89,7 @@ class ApplicationIntegrationTest {
         Customer savedCustomer = customerRepository
                 .findByDocumentTypeAndDocumentNumber(DocumentType.PASSPORT, "Z1000001")
                 .orElseThrow();
-        assertThat(savedCustomer.getFullName()).isEqualTo("Synthetic Applicant");
+        assertThat(savedCustomer.getFullName()).isEqualTo("Rohan Sharma");
 
         CardApplication savedApp = applicationRepository.findById(applicationId).orElseThrow();
         assertThat(savedApp.getId()).isEqualTo(applicationId);
@@ -120,7 +120,7 @@ class ApplicationIntegrationTest {
                 .andExpect(jsonPath("$.fieldErrors[*].field", hasItem("phone")))
                 .andExpect(jsonPath("$.fieldErrors[*].field", hasItem("employmentType")))
                 .andExpect(jsonPath("$.fieldErrors[*].field", hasItem("employerName")))
-                .andExpect(jsonPath("$.fieldErrors[*].field", hasItem("annualSalaryUsd")))
+                .andExpect(jsonPath("$.fieldErrors[*].field", hasItem("annualSalaryInr")))
                 .andExpect(jsonPath("$.fieldErrors[*].field", hasItem("existingCardCount")))
                 .andExpect(jsonPath("$.fieldErrors[*].field", hasItem("documentType")))
                 .andExpect(jsonPath("$.fieldErrors[*].field", hasItem("documentNumber")));
@@ -150,7 +150,7 @@ class ApplicationIntegrationTest {
     @Test
     void exactly18YearsOldApplicantIsAccepted() throws Exception {
         when(cardDecisionService.decide(any(CardRequest.class))).thenReturn(
-                new CardDecision(Decision.APPROVED, CardType.GOLD, new BigDecimal("20000"),
+                new CardDecision(Decision.APPROVED, CardType.GOLD, new BigDecimal("200000"),
                         "4111111111110004", "4321"));
 
         Map<String, Object> payload = validPayload(DocumentType.PASSPORT, "Z1000004");
@@ -206,7 +206,7 @@ class ApplicationIntegrationTest {
     @Test
     void duplicateApprovedApplicationReturns409() throws Exception {
         when(cardDecisionService.decide(any(CardRequest.class))).thenReturn(
-                new CardDecision(Decision.APPROVED, CardType.GOLD, new BigDecimal("20000"),
+                new CardDecision(Decision.APPROVED, CardType.GOLD, new BigDecimal("200000"),
                         "4111111111110007", "5678"));
 
         Map<String, Object> payload = validPayload(DocumentType.PASSPORT, "Z1000007");
@@ -238,7 +238,7 @@ class ApplicationIntegrationTest {
                 new CardDecision(Decision.DOCUMENTS_REQUIRED, null, null, null, null));
 
         Map<String, Object> firstPayload = validPayload(DocumentType.PASSPORT, "Z1000008");
-        firstPayload.put("annualSalaryUsd", new BigDecimal("100000"));
+        firstPayload.put("annualSalaryInr", new BigDecimal("1000000"));
         firstPayload.put("existingCardCount", 0);
 
         long customersBefore = customerRepository.count();
@@ -251,16 +251,16 @@ class ApplicationIntegrationTest {
                 .andExpect(jsonPath("$.status").value("DOCUMENTS_REQUIRED"))
                 .andExpect(jsonPath("$.score").value(150))
                 .andExpect(jsonPath("$.cardType").value(nullValue()))
-                .andExpect(jsonPath("$.creditLimitUsd").value(nullValue()))
+                .andExpect(jsonPath("$.creditLimitInr").value(nullValue()))
                 .andExpect(jsonPath("$.cardNumber").value(nullValue()))
                 .andExpect(jsonPath("$.firstTimePin").value(nullValue()))
                 .andReturn();
 
         Map<String, Object> secondPayload = validPayload(DocumentType.PASSPORT, "Z1000008");
-        secondPayload.put("fullName", "Updated Applicant");
+        secondPayload.put("fullName", "Kavya Iyer");
         secondPayload.put("email", "updated@example.com");
-        secondPayload.put("phone", "+15551234567");
-        secondPayload.put("annualSalaryUsd", new BigDecimal("300000"));
+        secondPayload.put("phone", "+919876543210");
+        secondPayload.put("annualSalaryInr", new BigDecimal("3000000"));
         secondPayload.put("existingCardCount", 0);
 
         MvcResult secondResult = mockMvc.perform(post("/api/applications")
@@ -270,7 +270,7 @@ class ApplicationIntegrationTest {
                 .andExpect(jsonPath("$.status").value("DOCUMENTS_REQUIRED"))
                 .andExpect(jsonPath("$.score").value(150))
                 .andExpect(jsonPath("$.cardType").value(nullValue()))
-                .andExpect(jsonPath("$.creditLimitUsd").value(nullValue()))
+                .andExpect(jsonPath("$.creditLimitInr").value(nullValue()))
                 .andExpect(jsonPath("$.cardNumber").value(nullValue()))
                 .andExpect(jsonPath("$.firstTimePin").value(nullValue()))
                 .andReturn();
@@ -287,9 +287,9 @@ class ApplicationIntegrationTest {
         Customer updatedCustomer = customerRepository
                 .findByDocumentTypeAndDocumentNumber(DocumentType.PASSPORT, "Z1000008")
                 .orElseThrow();
-        assertThat(updatedCustomer.getFullName()).isEqualTo("Updated Applicant");
+        assertThat(updatedCustomer.getFullName()).isEqualTo("Kavya Iyer");
         assertThat(updatedCustomer.getEmail()).isEqualTo("updated@example.com");
-        assertThat(updatedCustomer.getPhone()).isEqualTo("+15551234567");
+        assertThat(updatedCustomer.getPhone()).isEqualTo("+919876543210");
     }
 
     @Test
@@ -306,7 +306,7 @@ class ApplicationIntegrationTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.status").value("REJECTED"))
                 .andExpect(jsonPath("$.cardType").value(nullValue()))
-                .andExpect(jsonPath("$.creditLimitUsd").value(nullValue()))
+                .andExpect(jsonPath("$.creditLimitInr").value(nullValue()))
                 .andExpect(jsonPath("$.cardNumber").value(nullValue()))
                 .andExpect(jsonPath("$.firstTimePin").value(nullValue()))
                 .andReturn();
@@ -326,7 +326,7 @@ class ApplicationIntegrationTest {
     @Test
     void documentNumberIsNormalizedAndDuplicateCheckMatchesNormalizedValue() throws Exception {
         when(cardDecisionService.decide(any(CardRequest.class))).thenReturn(
-                new CardDecision(Decision.APPROVED, CardType.PLATINUM, new BigDecimal("40000"),
+                new CardDecision(Decision.APPROVED, CardType.PLATINUM, new BigDecimal("400000"),
                         "4111111111110010", "9012"));
 
         Map<String, Object> firstPayload = validPayload(DocumentType.PAN, "  abcde9876z  ");
@@ -387,12 +387,12 @@ class ApplicationIntegrationTest {
 
     private static Stream<Arguments> invalidFieldCases() {
         return Stream.of(
-                Arguments.of("negative annual salary", "annualSalaryUsd",
-                        withField(DocumentType.PASSPORT, "Z1000012", "annualSalaryUsd", new BigDecimal("-1"))),
-                Arguments.of("salary exceeding 10000000", "annualSalaryUsd",
-                        withField(DocumentType.PASSPORT, "Z1000013", "annualSalaryUsd", new BigDecimal("10000000.01"))),
-                Arguments.of("salary with more than 2 decimals", "annualSalaryUsd",
-                        withField(DocumentType.PASSPORT, "Z1000014", "annualSalaryUsd", new BigDecimal("50000.123"))),
+                Arguments.of("negative annual salary", "annualSalaryInr",
+                        withField(DocumentType.PASSPORT, "Z1000012", "annualSalaryInr", new BigDecimal("-1"))),
+                Arguments.of("salary exceeding 10000000", "annualSalaryInr",
+                        withField(DocumentType.PASSPORT, "Z1000013", "annualSalaryInr", new BigDecimal("10000000.01"))),
+                Arguments.of("salary with more than 2 decimals", "annualSalaryInr",
+                        withField(DocumentType.PASSPORT, "Z1000014", "annualSalaryInr", new BigDecimal("50000.123"))),
                 Arguments.of("negative existing card count", "existingCardCount",
                         withField(DocumentType.PASSPORT, "Z1000015", "existingCardCount", -1)),
                 Arguments.of("existing card count greater than 20", "existingCardCount",
@@ -414,13 +414,13 @@ class ApplicationIntegrationTest {
 
     private static Map<String, Object> validPayload(DocumentType documentType, String documentNumber) {
         Map<String, Object> map = new LinkedHashMap<>();
-        map.put("fullName", "Synthetic Applicant");
+        map.put("fullName", "Rohan Sharma");
         map.put("dateOfBirth", LocalDate.now().minusYears(25).toString());
         map.put("email", "applicant@example.com");
         map.put("phone", "9876543210");
         map.put("employmentType", EmploymentType.SALARIED.name());
         map.put("employerName", "Sample Corp");
-        map.put("annualSalaryUsd", new BigDecimal("250000"));
+        map.put("annualSalaryInr", new BigDecimal("2500000"));
         map.put("existingCardCount", 0);
         map.put("documentType", documentType.name());
         map.put("documentNumber", documentNumber);

@@ -49,10 +49,10 @@ const customerSchema = z.object({
     .pipe(z.enum(['SALARIED', 'SELF_EMPLOYED'], 'Choose your employment type')),
   employerName: nameText('employer or business name'),
   // Kept as text until it is checked, so an empty field is an error and not 0.
-  annualSalaryUsd: requiredText('annual salary')
-    .regex(/^[0-9]+(\.[0-9]{1,2})?$/, 'Enter an amount such as 50000 or 50000.50')
+  annualSalaryInr: requiredText('annual salary')
+    .regex(/^[0-9]+(\.[0-9]{1,2})?$/, 'Enter an amount such as 500000 or 500000.50')
     .transform(Number)
-    .refine((value) => value <= 10_000_000, 'Enter an amount up to 10,000,000'),
+    .refine((value) => value <= 10_000_000, 'Enter an amount up to 1,00,00,000'),
   existingCardCount: requiredText('number of existing cards')
     .regex(/^[0-9]+$/, 'Enter a whole number from 0 to 20')
     .transform(Number)
@@ -87,7 +87,7 @@ export const EMPTY_APPLICATION: ApplicationFormValues = {
   phone: '',
   employmentType: '',
   employerName: '',
-  annualSalaryUsd: '',
+  annualSalaryInr: '',
   existingCardCount: '',
   documentType: '',
   documentNumber: '',
@@ -97,7 +97,7 @@ export const STEPS: { title: string; fields: ApplicationFieldName[] }[] = [
   { title: 'Personal details', fields: ['fullName', 'dateOfBirth', 'email', 'phone'] },
   {
     title: 'Employment',
-    fields: ['employmentType', 'employerName', 'annualSalaryUsd', 'existingCardCount'],
+    fields: ['employmentType', 'employerName', 'annualSalaryInr', 'existingCardCount'],
   },
   { title: 'Identity document', fields: ['documentType', 'documentNumber'] },
 ]

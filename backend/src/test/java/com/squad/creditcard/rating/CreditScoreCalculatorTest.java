@@ -13,14 +13,14 @@ class CreditScoreCalculatorTest {
 
     @ParameterizedTest(name = "salary={0}, existingCards={1} -> expectedScore={2}")
     @CsvSource({
-            "49999.99, 0, 50",
-            "50000, 0, 150",
-            "200000, 0, 150",
-            "200000.01, 0, 500",
-            "250000, 2, 300",
-            "250000, 1, 500",
+            "499999.99, 0, 50",
+            "500000, 0, 150",
+            "2000000, 0, 150",
+            "2000000.01, 0, 500",
+            "2500000, 2, 300",
+            "2500000, 1, 500",
             "0, 0, 50",
-            "10000, 2, 300",
+            "100000, 2, 300",
             "0, 3, 300"
     })
     void calculatesScoreAccordingToPriorityRules(String salary, int existingCards, int expectedScore) {

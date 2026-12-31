@@ -5,11 +5,20 @@ export function NavBar() {
   return (
     <header className="site-header">
       <div className="page-width site-header-row">
-        <Link className="site-name" to="/welcome">
-          <CredoraMark />
-          Credora
-        </Link>
+        <div className="site-brand">
+          <Link className="site-name" to="/welcome">
+            <CredoraMark />
+            Credora
+          </Link>
+          <p className="site-tagline">Credit cards with the decision while you wait</p>
+        </div>
         <nav className="site-links" aria-label="Main">
+          <Link className="site-link site-link-wide" to="/welcome#cards">
+            Our cards
+          </Link>
+          <Link className="site-link site-link-wide" to="/welcome#how-it-works">
+            How it works
+          </Link>
           <NavLink className="site-link" to="/change-pin">
             Change PIN
           </NavLink>

@@ -44,13 +44,13 @@ test('shows its headline, steps and features', async () => {
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
     'Apply for a credit card and get your answer in one sitting',
   )
-  expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(7)
+  expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(9)
 })
 
 test('numbers can be read before they are animated', async () => {
   await openPage()
   const numbers = screen.getByRole('region', { name: 'The application in numbers' })
-  expect(within(numbers).getByText('$40,000')).toBeInTheDocument()
+  expect(within(numbers).getByText('₹4,00,000')).toBeInTheDocument()
 })
 
 test('the moving list can be paused, and is announced once', async () => {

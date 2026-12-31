@@ -15,7 +15,7 @@ const response: ApplicationResponse = {
   status: 'APPROVED',
   score: 150,
   cardType: 'VISA',
-  creditLimitUsd: 10_000,
+  creditLimitInr: 100_000,
   cardNumber: '4000000000000002',
   firstTimePin: '0000',
 }
@@ -44,7 +44,7 @@ const next = (user: User) => user.click(screen.getByRole('button', { name: 'Next
 const send = (user: User) => user.click(screen.getByRole('button', { name: 'Submit application' }))
 
 async function fillPersonal(user: User, dateOfBirth = '1990-01-01') {
-  await user.type(screen.getByLabelText('Full name'), 'Test Customer')
+  await user.type(screen.getByLabelText('Full name'), 'Priya Nair')
   await user.type(screen.getByLabelText('Date of birth'), dateOfBirth)
   await user.type(screen.getByLabelText('Email'), 'test@example.com')
   await user.type(screen.getByLabelText('Phone'), '1234567890')
@@ -54,7 +54,7 @@ async function fillPersonal(user: User, dateOfBirth = '1990-01-01') {
 async function fillEmployment(user: User) {
   await user.selectOptions(await screen.findByLabelText('Employment type'), 'SALARIED')
   await user.type(screen.getByLabelText('Employer name'), 'Example Ltd')
-  await user.type(screen.getByLabelText('Annual salary (USD)'), '60000')
+  await user.type(screen.getByLabelText('Annual salary (₹)'), '600000')
   await user.type(screen.getByLabelText('Number of existing credit cards'), '0')
   await next(user)
 }
@@ -122,9 +122,9 @@ test('going back keeps what was typed', async () => {
   await fillAll(user)
   await user.click(screen.getByRole('button', { name: 'Back' }))
   expect(screen.getByLabelText('Employment type')).toHaveValue('SALARIED')
-  expect(screen.getByLabelText('Annual salary (USD)')).toHaveValue('60000')
+  expect(screen.getByLabelText('Annual salary (₹)')).toHaveValue('600000')
   await user.click(screen.getByRole('button', { name: 'Back' }))
-  expect(screen.getByLabelText('Full name')).toHaveValue('Test Customer')
+  expect(screen.getByLabelText('Full name')).toHaveValue('Priya Nair')
   expect(screen.getByLabelText('Date of birth')).toHaveValue('1990-01-01')
   await next(user)
   await screen.findByText('Step 2 of 3')
@@ -189,13 +189,13 @@ test('a double click sends one valid request, then the result page has the reply
   expect(await screen.findByText(`Stored: ${response.applicationId}`)).toBeInTheDocument()
   expect(submit).toHaveBeenCalledTimes(1)
   expect(submit).toHaveBeenCalledWith({
-    fullName: 'Test Customer',
+    fullName: 'Priya Nair',
     dateOfBirth: '1990-01-01',
     email: 'test@example.com',
     phone: '1234567890',
     employmentType: 'SALARIED',
     employerName: 'Example Ltd',
-    annualSalaryUsd: 60000,
+    annualSalaryInr: 600000,
     existingCardCount: 0,
     documentType: 'PASSPORT',
     documentNumber: 'A1234567',

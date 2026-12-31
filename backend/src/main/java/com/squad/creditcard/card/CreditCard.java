@@ -33,8 +33,8 @@ public class CreditCard {
     @Column(name = "card_type", nullable = false, length = 20)
     private CardType cardType;
 
-    @Column(name = "credit_limit_usd", nullable = false, precision = 12, scale = 2)
-    private BigDecimal creditLimitUsd;
+    @Column(name = "credit_limit_inr", nullable = false, precision = 12, scale = 2)
+    private BigDecimal creditLimitInr;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "document_type", nullable = false, length = 20)
@@ -59,13 +59,13 @@ public class CreditCard {
     }
 
     CreditCard(CardRequest request, String cardNumber, CardType cardType,
-               BigDecimal creditLimitUsd, String pinHash) {
+               BigDecimal creditLimitInr, String pinHash) {
         this.applicationId = request.applicationId();
         this.documentType = request.documentType();
         this.documentNumber = request.documentNumber();
         this.cardNumber = cardNumber;
         this.cardType = cardType;
-        this.creditLimitUsd = creditLimitUsd;
+        this.creditLimitInr = creditLimitInr;
         this.pinHash = pinHash;
         this.createdAt = Instant.now();
     }
@@ -100,8 +100,8 @@ public class CreditCard {
         return cardType;
     }
 
-    public BigDecimal getCreditLimitUsd() {
-        return creditLimitUsd;
+    public BigDecimal getCreditLimitInr() {
+        return creditLimitInr;
     }
 
     public String getDocumentNumber() {

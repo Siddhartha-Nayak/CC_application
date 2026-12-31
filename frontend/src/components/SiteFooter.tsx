@@ -19,7 +19,8 @@ export function SiteFooter() {
         </nav>
         <nav aria-label="Project">
           <h2>This project</h2>
-          <Link to="/welcome">Overview</Link>
+          <Link to="/welcome#cards">Our cards</Link>
+          <Link to="/welcome#how-it-works">How it works</Link>
           <a href="https://github.com/Siddhartha-Nayak/CC_application">Source code on GitHub</a>
         </nav>
       </div>

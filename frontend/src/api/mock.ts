@@ -10,30 +10,30 @@ const MOCK_FIRST_TIME_PIN = '0000'
 
 // README "Credit score", without the stored-score rule: the mock stores nothing.
 export function calculateScore(
-  request: Pick<ApplicationRequest, 'annualSalaryUsd' | 'existingCardCount'>,
+  request: Pick<ApplicationRequest, 'annualSalaryInr' | 'existingCardCount'>,
 ): number {
   if (request.existingCardCount >= 2) return 300
-  if (request.annualSalaryUsd > 200_000) return 500
-  if (request.annualSalaryUsd >= 50_000) return 150
+  if (request.annualSalaryInr > 2_000_000) return 500
+  if (request.annualSalaryInr >= 500_000) return 150
   return 50
 }
 
 // README "Decision".
 export function decide(
   score: number,
-): Pick<ApplicationResponse, 'status' | 'cardType' | 'creditLimitUsd'> {
-  if (score >= 500) return approved('PLATINUM', 40_000)
-  if (score >= 300) return approved('GOLD', 20_000)
-  if (score >= 150) return approved('VISA', 10_000)
+): Pick<ApplicationResponse, 'status' | 'cardType' | 'creditLimitInr'> {
+  if (score >= 500) return approved('PLATINUM', 400_000)
+  if (score >= 300) return approved('GOLD', 200_000)
+  if (score >= 150) return approved('VISA', 100_000)
   return {
     status: score >= 50 ? 'DOCUMENTS_REQUIRED' : 'REJECTED',
     cardType: null,
-    creditLimitUsd: null,
+    creditLimitInr: null,
   }
 }
 
-function approved(cardType: CardType, creditLimitUsd: number) {
-  return { status: 'APPROVED' as const, cardType, creditLimitUsd }
+function approved(cardType: CardType, creditLimitInr: number) {
+  return { status: 'APPROVED' as const, cardType, creditLimitInr }
 }
 
 // 16 digits that pass the Luhn check. Fake test data.

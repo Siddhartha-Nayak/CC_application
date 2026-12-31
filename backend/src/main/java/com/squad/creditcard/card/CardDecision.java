@@ -3,7 +3,7 @@ package com.squad.creditcard.card;
 import java.math.BigDecimal;
 
 /** The last four fields are null unless decision is APPROVED. */
-public record CardDecision(Decision decision, CardType cardType, BigDecimal creditLimitUsd,
+public record CardDecision(Decision decision, CardType cardType, BigDecimal creditLimitInr,
                            String cardNumber, String firstTimePin) {
     @Override
     public String toString() {

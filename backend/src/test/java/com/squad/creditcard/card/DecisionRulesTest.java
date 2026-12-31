@@ -16,7 +16,7 @@ class DecisionRulesTest {
 
         assertEquals(Decision.APPROVED, result.decision());
         assertEquals(CardType.PLATINUM, result.cardType());
-        assertEquals(new BigDecimal("40000"), result.creditLimitUsd());
+        assertEquals(new BigDecimal("400000"), result.creditLimitInr());
     }
 
     @Test
@@ -25,7 +25,7 @@ class DecisionRulesTest {
 
         assertEquals(Decision.APPROVED, result.decision());
         assertEquals(CardType.GOLD, result.cardType());
-        assertEquals(new BigDecimal("20000"), result.creditLimitUsd());
+        assertEquals(new BigDecimal("200000"), result.creditLimitInr());
     }
 
     @Test
@@ -34,7 +34,7 @@ class DecisionRulesTest {
 
         assertEquals(Decision.APPROVED, result.decision());
         assertEquals(CardType.VISA, result.cardType());
-        assertEquals(new BigDecimal("10000"), result.creditLimitUsd());
+        assertEquals(new BigDecimal("100000"), result.creditLimitInr());
     }
 
     @Test
@@ -43,7 +43,7 @@ class DecisionRulesTest {
 
         assertEquals(Decision.DOCUMENTS_REQUIRED, result.decision());
         assertNull(result.cardType());
-        assertNull(result.creditLimitUsd());
+        assertNull(result.creditLimitInr());
     }
 
     @Test
@@ -52,7 +52,7 @@ class DecisionRulesTest {
 
         assertEquals(Decision.REJECTED, result.decision());
         assertNull(result.cardType());
-        assertNull(result.creditLimitUsd());
+        assertNull(result.creditLimitInr());
     }
 
     @Test

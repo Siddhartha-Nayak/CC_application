@@ -71,7 +71,7 @@ public class ApplicationService {
         int score = ratingService.getScore(new ScoreRequest(
                 request.documentType(),
                 normalizedDocumentNumber,
-                request.annualSalaryUsd(),
+                request.annualSalaryInr(),
                 request.existingCardCount()));
 
         UUID applicationId = UUID.randomUUID();
@@ -86,7 +86,7 @@ public class ApplicationService {
                 customer,
                 request.employmentType(),
                 request.employerName().trim(),
-                request.annualSalaryUsd(),
+                request.annualSalaryInr(),
                 request.existingCardCount(),
                 score,
                 cardDecision.decision());

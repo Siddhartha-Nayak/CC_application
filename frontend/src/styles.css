@@ -174,6 +174,37 @@ body {
   text-decoration: none;
 }
 
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.site-tagline {
+  display: none;
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 1px solid #c3cec9;
+  font-size: var(--text-label);
+  color: var(--ink-soft);
+}
+
+.site-link.site-link-wide {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .site-link.site-link-wide {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 64rem) {
+  .site-tagline {
+    display: block;
+  }
+}
+
 .credora-mark {
   height: 0.9em;
   color: var(--green);
@@ -442,11 +473,11 @@ p {
     112deg,
     transparent 34%,
     rgb(255 255 255 / 10%) 40%,
-    rgb(255 255 255 / 42%) 47%,
+    rgb(255 255 255 / 26%) 47%,
     rgb(255 255 255 / 14%) 52%,
     transparent 53%,
     transparent 56%,
-    rgb(255 255 255 / 16%) 58%,
+    rgb(255 255 255 / 10%) 58%,
     transparent 62%
   );
   transform: translateX(calc(-12% + var(--lean-x, 0) * -45%));
@@ -474,7 +505,38 @@ p {
   letter-spacing: -0.02em;
 }
 
-.bank-card .credora-mark {
+.bank-card .site-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.site-tagline {
+  display: none;
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 1px solid #c3cec9;
+  font-size: var(--text-label);
+  color: var(--ink-soft);
+}
+
+.site-link.site-link-wide {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .site-link.site-link-wide {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 64rem) {
+  .site-tagline {
+    display: block;
+  }
+}
+
+.credora-mark {
   color: inherit;
 }
 

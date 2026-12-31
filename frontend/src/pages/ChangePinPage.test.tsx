@@ -14,7 +14,7 @@ const result: ApplicationResponse = {
   status: 'APPROVED',
   score: 500,
   cardType: 'PLATINUM',
-  creditLimitUsd: 40_000,
+  creditLimitInr: 400_000,
   cardNumber: '4000123456789017',
   firstTimePin: '0482',
 }

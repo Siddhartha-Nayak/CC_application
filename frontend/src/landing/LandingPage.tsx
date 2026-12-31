@@ -1,6 +1,8 @@
 import { MotionConfig } from 'motion/react'
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { formatInr } from '../components/formatInr'
+import { CardRange } from './CardRange'
 import { FeatureGrid } from './FeatureGrid'
 import { Hero } from './HeroCards'
 import './landing.css'
@@ -29,11 +31,9 @@ const BUILT_WITH = [
   'Vitest',
 ]
 
-const formatUsd = (value: number) => `$${value.toLocaleString('en-US')}`
-
 // All from the business rules in the README.
 const NUMBERS: { value: number; label: string; format?: (value: number) => string }[] = [
-  { value: 40_000, label: 'highest credit limit, in US dollars', format: formatUsd },
+  { value: 400_000, label: 'highest credit limit', format: formatInr },
   { value: 3, label: 'card types: Visa, Gold and Platinum' },
   { value: 3, label: 'steps in the application form' },
   { value: 3, label: 'failed attempts before a PIN change locks' },
@@ -42,6 +42,12 @@ const NUMBERS: { value: number; label: string; format?: (value: number) => strin
 export function LandingPage() {
   // This page is long. Without this, the form would open already scrolled down.
   useEffect(() => () => window.scrollTo(0, 0), [])
+
+  // The links in the header lead to a section of this page. The key changes on every click.
+  const { hash, key } = useLocation()
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+  }, [hash, key])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -62,23 +68,20 @@ export function LandingPage() {
               Change your PIN
             </Link>
           </RevealItem>
+          <RevealItem>
+            <ul className="hero-facts">
+              <li>Limits up to ₹4,00,000</li>
+              <li>PAN or passport accepted</li>
+              <li>You choose your own PIN</li>
+            </ul>
+          </RevealItem>
         </Reveal>
       </Hero>
 
-      <section className="tw:py-12">
-        <Reveal>
-          <RevealItem>
-            <h2 className="page-width tw:mb-4 tw:text-center">
-              Built with
-            </h2>
-          </RevealItem>
-          <RevealItem>
-            <Marquee items={BUILT_WITH} label="Technologies" />
-          </RevealItem>
-        </Reveal>
-      </section>
-
-      <ScrollStory />
+      <div id="how-it-works">
+        <ScrollStory />
+      </div>
+      <CardRange />
       <FeatureGrid />
 
       <section className="tw:bg-pine tw:py-16 tw:text-white" aria-label="The application in numbers">
@@ -95,7 +98,7 @@ export function LandingPage() {
       </section>
 
       <section className="page-width tw:py-16 tw:lg:py-24">
-        <Reveal className="tw:flex tw:flex-col tw:items-start tw:gap-6">
+        <Reveal className="tw:flex tw:flex-col tw:items-center tw:gap-6 tw:text-center">
           <RevealItem>
             <h2 className="section-heading tw:m-0">
               Ready to see your decision?
@@ -103,6 +106,19 @@ export function LandingPage() {
           </RevealItem>
           <RevealItem>
             <MagneticShimmerLink to="/">Apply now</MagneticShimmerLink>
+          </RevealItem>
+        </Reveal>
+      </section>
+
+      <section className="tw:border-0 tw:border-t tw:border-solid tw:border-[#d5ddd9] tw:py-12">
+        <Reveal>
+          <RevealItem>
+            <h2 className="page-width tw:mb-4 tw:text-center">
+              Built with
+            </h2>
+          </RevealItem>
+          <RevealItem>
+            <Marquee items={BUILT_WITH} label="Technologies" />
           </RevealItem>
         </Reveal>
       </section>

@@ -10,7 +10,7 @@ export interface ApplicationRequest {
   phone: string
   employmentType: EmploymentType
   employerName: string
-  annualSalaryUsd: number
+  annualSalaryInr: number
   existingCardCount: number
   documentType: DocumentType
   documentNumber: string
@@ -21,7 +21,7 @@ export interface ApplicationResponse {
   status: ApplicationStatus
   score: number
   cardType: CardType | null
-  creditLimitUsd: number | null
+  creditLimitInr: number | null
   cardNumber: string | null
   firstTimePin: string | null
 }

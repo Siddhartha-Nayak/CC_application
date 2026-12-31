@@ -66,7 +66,7 @@ A change here needs all three people to agree.
 
 | Call | Request body | Success |
 |---|---|---|
-| `POST /api/applications` | `fullName, dateOfBirth, email, phone, employmentType, employerName, annualSalaryUsd, existingCardCount, documentType, documentNumber` | `201` with `applicationId, status, score, cardType, creditLimitUsd, cardNumber, firstTimePin` |
+| `POST /api/applications` | `fullName, dateOfBirth, email, phone, employmentType, employerName, annualSalaryInr, existingCardCount, documentType, documentNumber` | `201` with `applicationId, status, score, cardType, creditLimitInr, cardNumber, firstTimePin` |
 | `POST /api/cards/pin` | `cardNumber, firstTimePin, documentNumber, newPin, confirmPin` | `204`, empty body |
 
 - `status` is `APPROVED`, `DOCUMENTS_REQUIRED` or `REJECTED`. The last four response fields are `null` unless it is `APPROVED`.
@@ -83,7 +83,7 @@ A change here needs all three people to agree.
 | `phone` | Required, 10 to 15 digits, optional leading `+` |
 | `employmentType` | `SALARIED` or `SELF_EMPLOYED` |
 | `employerName` | Required, 2 to 100 characters (business name if self-employed) |
-| `annualSalaryUsd` | Required, 0 to 10,000,000, at most 2 decimals |
+| `annualSalaryInr` | Required, 0 to 1,00,00,000, at most 2 decimals |
 | `existingCardCount` | Required, whole number from 0 to 20 |
 | `documentType` | `PASSPORT` or `PAN` |
 | `documentNumber` | Passport: 1 letter and 7 digits. PAN: 5 letters, 4 digits, 1 letter. Trimmed and upper-cased before checking |
@@ -111,17 +111,17 @@ Checked in this order. The first match wins.
 
 1. A stored score exists for this document: return it unchanged.
 2. 2 or more existing cards: 300.
-3. Salary above 200,000 USD: 500.
-4. Salary from 50,000 to 200,000 USD, both ends included: 150.
-5. Salary below 50,000 USD: 50.
+3. Salary above ₹20,00,000: 500.
+4. Salary from ₹5,00,000 to ₹20,00,000, both ends included: 150.
+5. Salary below ₹5,00,000: 50.
 
 ### Decision
 
-| Score | Status | Card | Limit (USD) |
+| Score | Status | Card | Limit (INR) |
 |---|---|---|---|
-| 500 and above | `APPROVED` | Platinum | 40,000 |
-| 300 to 499 | `APPROVED` | Gold | 20,000 |
-| 150 to 299 | `APPROVED` | Visa | 10,000 |
+| 500 and above | `APPROVED` | Platinum | 4,00,000 |
+| 300 to 499 | `APPROVED` | Gold | 2,00,000 |
+| 150 to 299 | `APPROVED` | Visa | 1,00,000 |
 | 50 to 149 | `DOCUMENTS_REQUIRED` | none | none |
 | Below 50 | `REJECTED` | none | none |
 
@@ -155,6 +155,6 @@ npm install
 npm run dev                # http://localhost:5173
 ```
 
-- **See the database:** open http://localhost:8080/h2-console with JDBC URL `jdbc:h2:file:./data/creditcard`, user `sa`, no password. The console is for local demos only.
+- **See the database:** open http://localhost:8080/h2-console with JDBC URL `jdbc:h2:file:./data/credora`, user `sa`, no password. The console is for local demos only.
 - **Start with empty data:** stop the backend and delete `backend/data/`.
 - **Run the tests:** `mvn test` in `backend`, and `npm test` in `frontend`.

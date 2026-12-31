@@ -175,11 +175,11 @@ export function ApplicationPage() {
                 {...field('employerName')}
               />
               <FormField
-                label="Annual salary (USD)"
+                label="Annual salary (₹)"
                 inputMode="decimal"
                 autoComplete="off"
-                help="Numbers only, for example 50000"
-                {...field('annualSalaryUsd')}
+                help="Numbers only. For ₹6,00,000, type 600000"
+                {...field('annualSalaryInr')}
               />
               <FormField
                 label="Number of existing credit cards"

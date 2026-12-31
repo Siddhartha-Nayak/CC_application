@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { NavBar } from './components/NavBar'
+import { SiteFooter } from './components/SiteFooter'
 import { ApplicationResultProvider } from './context/ApplicationResultProvider'
 import { ApplicationPage } from './pages/ApplicationPage'
 import { ChangePinPage } from './pages/ChangePinPage'
@@ -41,7 +42,7 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
-        <footer className="page-width site-footer">Demo project. No real cards are issued.</footer>
+        <SiteFooter />
       </ApplicationResultProvider>
     </ErrorBoundary>
   )

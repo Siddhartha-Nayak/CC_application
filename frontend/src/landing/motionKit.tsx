@@ -35,7 +35,7 @@ export function RevealItem({ children, ...props }: HTMLMotionProps<'div'>) {
 export function KineticHeadline({ text }: { text: string }) {
   return (
     <motion.h1
-      className="tw:m-0 tw:text-[clamp(2.5rem,1.4rem+5.2vw,5.25rem)] tw:leading-[1.05] tw:font-bold tw:text-white"
+      className="tw:m-0 tw:text-[length:var(--text-display)] tw:leading-[1.1] tw:font-bold tw:text-white"
       initial="hidden"
       animate="shown"
       variants={STAGGER}
@@ -56,49 +56,6 @@ export function KineticHeadline({ text }: { text: string }) {
         </span>
       ))}
     </motion.h1>
-  )
-}
-
-/** Soft lights that drift towards the pointer. They keep still when nobody moves. */
-export function AuroraBackground({ children }: { children: ReactNode }) {
-  const reduced = useReducedMotion()
-  const x = useSpring(0, { stiffness: 40, damping: 18 })
-  const y = useSpring(0, { stiffness: 40, damping: 18 })
-  const counterX = useSpring(0, { stiffness: 25, damping: 16 })
-  const counterY = useSpring(0, { stiffness: 25, damping: 16 })
-
-  function follow(event: PointerEvent<HTMLElement>) {
-    if (reduced || event.pointerType === 'touch') return
-    const box = event.currentTarget.getBoundingClientRect()
-    const across = (event.clientX - box.left) / box.width - 0.5
-    const down = (event.clientY - box.top) / box.height - 0.5
-    x.set(across * 260)
-    y.set(down * 200)
-    counterX.set(across * -180)
-    counterY.set(down * -140)
-  }
-
-  return (
-    <section
-      className="tw:relative tw:isolate tw:flex tw:min-h-[calc(100svh-4.25rem)] tw:items-center tw:overflow-clip tw:bg-pine"
-      onPointerMove={follow}
-    >
-      <div className="tw:absolute tw:inset-0 tw:-z-10" aria-hidden="true">
-        <motion.div
-          className="tw:absolute tw:-top-1/4 tw:left-[45%] tw:size-[44rem] tw:rounded-full tw:bg-[radial-gradient(closest-side,rgb(38_139_110/70%),transparent)]"
-          style={{ x, y }}
-        />
-        <motion.div
-          className="tw:absolute tw:-bottom-1/3 tw:-left-[10%] tw:size-[40rem] tw:rounded-full tw:bg-[radial-gradient(closest-side,rgb(36_80_155/55%),transparent)]"
-          style={{ x: counterX, y: counterY }}
-        />
-        <motion.div
-          className="tw:absolute tw:right-[-8%] tw:bottom-[-20%] tw:size-[30rem] tw:rounded-full tw:bg-[radial-gradient(closest-side,rgb(194_165_97/38%),transparent)]"
-          style={{ x, y: counterY }}
-        />
-      </div>
-      {children}
-    </section>
   )
 }
 
@@ -123,7 +80,7 @@ export function MagneticShimmerLink({ to, children }: { to: string; children: Re
   return (
     <MotionLink
       to={to}
-      className="tw:relative tw:inline-flex tw:min-h-14 tw:items-center tw:overflow-clip tw:rounded-full tw:bg-sand tw:px-8 tw:text-lg tw:font-semibold tw:text-ink tw:no-underline tw:focus-visible:outline-3 tw:focus-visible:outline-offset-4 tw:focus-visible:outline-white"
+      className="tw:relative tw:inline-flex tw:min-h-12 tw:items-center tw:overflow-clip tw:rounded-lg tw:bg-sand tw:px-6 tw:font-semibold tw:text-ink tw:no-underline tw:focus-visible:outline-3 tw:focus-visible:outline-offset-4 tw:focus-visible:outline-white"
       style={{ x, y }}
       onPointerMove={pull}
       onPointerLeave={release}
@@ -200,7 +157,7 @@ export function Marquee({ items, label }: { items: string[]; label: string }) {
               {items.map((item) => (
                 <li
                   key={item}
-                  className="tw:px-7 tw:text-2xl tw:font-semibold tw:whitespace-nowrap tw:text-soft"
+                  className="tw:px-6 tw:text-xl tw:font-semibold tw:whitespace-nowrap tw:text-soft"
                 >
                   {item}
                 </li>
@@ -209,7 +166,7 @@ export function Marquee({ items, label }: { items: string[]; label: string }) {
           ))}
         </motion.div>
       </div>
-      <div className="tw:mt-4 tw:text-center">
+      <div className="tw:mt-2 tw:text-center">
         <button
           type="button"
           className="btn btn-link"
@@ -251,7 +208,7 @@ export function SpotlightCard({ children, className = '' }: { children: ReactNod
 
   return (
     <motion.article
-      className={`tw:relative tw:flex tw:h-full tw:flex-col tw:justify-between tw:gap-8 tw:overflow-clip tw:rounded-3xl tw:bg-white tw:p-7 tw:shadow-[0_1px_2px_rgb(20_35_31/12%),0_16px_32px_-20px_rgb(20_35_31/35%)] ${className}`}
+      className={`tw:relative tw:flex tw:h-full tw:flex-col tw:justify-between tw:gap-6 tw:overflow-clip tw:rounded-2xl tw:border tw:border-solid tw:border-[#d5ddd9] tw:bg-white tw:p-6 ${className}`}
       style={{ rotateX, rotateY, transformPerspective: 900 }}
       onPointerMove={follow}
       onPointerLeave={release}

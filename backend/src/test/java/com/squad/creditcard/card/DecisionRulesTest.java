@@ -1,9 +1,5 @@
-package test.java.com.squad.creditcard.card;
+package com.squad.creditcard.card;
 
-import com.squad.creditcard.card.CardDecision;
-import com.squad.creditcard.card.CardType;
-import com.squad.creditcard.card.Decision;
-import com.squad.creditcard.card.DecisionRules;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
@@ -66,5 +62,11 @@ class DecisionRulesTest {
         assertEquals(Decision.APPROVED, rules.evaluate(150).decision());
         assertEquals(Decision.DOCUMENTS_REQUIRED, rules.evaluate(50).decision());
         assertEquals(Decision.REJECTED, rules.evaluate(0).decision());
+    }
+
+    @Test
+    void shouldAcceptAnyStoredScore() {
+        assertEquals(CardType.PLATINUM, rules.evaluate(1001).cardType());
+        assertEquals(Decision.REJECTED, rules.evaluate(-1).decision());
     }
 }

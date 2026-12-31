@@ -1,11 +1,6 @@
 import type { CardType } from '../api/types'
 import { CARD_NAMES } from './cardNames'
-
-const FINISHES: Record<CardType, string> = {
-  PLATINUM: 'finish-platinum',
-  GOLD: 'finish-gold',
-  VISA: 'finish-visa',
-}
+import { FINISHES } from './finishes'
 
 /** The card before a decision. It must not suggest a card type, a limit or an approval. */
 export function BlankCard({ name }: { name?: string }) {

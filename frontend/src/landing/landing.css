@@ -42,6 +42,12 @@
   min-width: 0;
 }
 
+/* The text stays in front of the dust. */
+.hero-columns > :first-child {
+  position: relative;
+  z-index: 2;
+}
+
 .hero-cards {
   position: relative;
   max-width: 28rem;

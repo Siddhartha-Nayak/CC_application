@@ -11,7 +11,7 @@ export default function App() {
     <ErrorBoundary>
       <ApplicationResultProvider>
         <NavBar />
-        <main className="container py-4">
+        <main className="page-width">
           <Routes>
             <Route path="/" element={<ApplicationPage />} />
             <Route path="/result" element={<ResultPage />} />
@@ -19,6 +19,7 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
+        <footer className="page-width site-footer">Demo project. No real cards are issued.</footer>
       </ApplicationResultProvider>
     </ErrorBoundary>
   )

@@ -14,7 +14,7 @@ export class ErrorBoundary extends Component<Props, { hasError: boolean }> {
   render() {
     if (!this.state.hasError) return this.props.children
     return (
-      <main className="container py-4">
+      <main className="page-width py-4">
         <div className="alert alert-danger" role="alert">
           <h1 className="h4">Something went wrong</h1>
           <p>This page could not be shown.</p>

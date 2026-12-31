@@ -1,29 +1,32 @@
 import { useEffect, useRef } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import type { ApplicationResponse, ApplicationStatus } from '../api/types'
-import { CardGraphic } from '../components/CardGraphic'
+import { IssuedCard } from '../components/BankCard'
 import { CARD_NAMES } from '../components/cardNames'
 import { useApplicationResult } from '../context/applicationResult'
 
-const OUTCOMES: Record<ApplicationStatus, { title: string; message: string; alert: string }> = {
+const OUTCOMES: Record<ApplicationStatus, { title: string; message: string }> = {
   APPROVED: {
     title: 'Your application is approved',
     message: 'Congratulations! Your new credit card is ready.',
-    alert: 'alert-success',
   },
   DOCUMENTS_REQUIRED: {
     title: 'We need more documents',
     message:
       'We cannot decide on your application yet. We need additional documents from you before we can continue.',
-    alert: 'alert-warning',
   },
   REJECTED: {
     title: 'We cannot offer you a card',
     message:
       'Thank you for applying. We are sorry, but we cannot offer you a credit card at this time.',
-    alert: 'alert-secondary',
   },
 }
+
+const usd = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  minimumFractionDigits: 0,
+})
 
 // Says only what the score led to. The response does not say how the score was reached.
 function explainScore({ status, cardType }: ApplicationResponse): string {
@@ -39,12 +42,12 @@ function explainScore({ status, cardType }: ApplicationResponse): string {
 }
 
 export function ResultPage() {
-  const { result } = useApplicationResult()
+  const { result, cardholderName } = useApplicationResult()
   // The result is kept in memory only, so it is gone after a refresh.
-  return result ? <Result result={result} /> : <Navigate to="/" replace />
+  return result ? <Result result={result} name={cardholderName} /> : <Navigate to="/" replace />
 }
 
-function Result({ result }: { result: ApplicationResponse }) {
+function Result({ result, name }: { result: ApplicationResponse; name?: string }) {
   const headingRef = useRef<HTMLHeadingElement>(null)
   useEffect(() => headingRef.current?.focus(), [])
   const { status, score, cardType, creditLimitUsd, cardNumber, firstTimePin } = result
@@ -52,28 +55,55 @@ function Result({ result }: { result: ApplicationResponse }) {
   const hasCard =
     status === 'APPROVED' && cardType && creditLimitUsd !== null && cardNumber && firstTimePin
 
+  const scoreText = (
+    <>
+      <h2>Your credit score: {score}</h2>
+      <p>{explainScore(result)}</p>
+    </>
+  )
+
   return (
-    <div className="row justify-content-center">
-      <div className="col-md-8 col-lg-6">
-        <h1 className="h2" ref={headingRef} tabIndex={-1} style={{ outline: 'none' }}>
+    <div className="screen screen-result">
+      <div>
+        <h1 ref={headingRef} tabIndex={-1}>
           {outcome.title}
         </h1>
-        <div className={`alert ${outcome.alert}`}>{outcome.message}</div>
-        {hasCard && (
-          <>
-            <CardGraphic {...{ cardType, creditLimitUsd, cardNumber, firstTimePin }} />
+        <p className="lead-text mb-0">{outcome.message}</p>
+      </div>
+      {hasCard ? (
+        <>
+          <section className="screen-side" aria-label="Your new card">
+            <IssuedCard
+              cardType={cardType}
+              number={cardNumber.replace(/(.{4})(?=.)/g, '$1 ')}
+              name={name}
+              turns
+            />
+            <dl className="card-details">
+              <div>
+                <dt>Credit limit</dt>
+                <dd>{usd.format(creditLimitUsd)}</dd>
+              </div>
+              <div>
+                <dt>First-time PIN</dt>
+                <dd>{firstTimePin}</dd>
+              </div>
+            </dl>
+          </section>
+          <div>
             <p>
               <strong>Your first-time PIN is shown only once.</strong> Note it down with your card
               number before you close or refresh this page. You need both to set your own PIN.
             </p>
-            <Link className="btn btn-primary mb-4" to="/change-pin">
+            <Link className="btn btn-primary mt-2 mb-5" to="/change-pin">
               Change your PIN
             </Link>
-          </>
-        )}
-        <h2 className="h5">Your credit score: {score}</h2>
-        <p>{explainScore(result)}</p>
-      </div>
+            {scoreText}
+          </div>
+        </>
+      ) : (
+        <div className="screen-side panel">{scoreText}</div>
+      )}
     </div>
   )
 }

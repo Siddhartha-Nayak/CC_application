@@ -14,6 +14,7 @@ import {
   type ApplicationFieldName,
   type ApplicationFormValues,
 } from '../application/applicationSchema'
+import { BlankCard } from '../components/BankCard'
 import { FormField } from '../components/FormField'
 import { SubmitButton } from '../components/SubmitButton'
 import { useApplicationResult } from '../context/applicationResult'
@@ -41,9 +42,9 @@ export function ApplicationPage() {
     reValidateMode: 'onSubmit',
     shouldFocusError: false,
   })
-  const [employmentType, documentType] = useWatch({
+  const [fullName, employmentType, documentType] = useWatch({
     control,
-    name: ['employmentType', 'documentType'],
+    name: ['fullName', 'employmentType', 'documentType'],
   })
   const isLastStep = stepIndex === STEPS.length - 1
 
@@ -91,7 +92,7 @@ export function ApplicationPage() {
       showApiError(error as ApiError) // The API client turns every failure into an ApiError.
       return
     }
-    setResult(response)
+    setResult(response, request.fullName)
     void navigate('/result')
   }
 
@@ -106,18 +107,20 @@ export function ApplicationPage() {
   }
 
   return (
-    <div className="row justify-content-center">
-      <div className="col-md-8 col-lg-6">
+    <div className="screen">
+      <div>
         <h1>Apply for a credit card</h1>
-        <p className="mb-1">
-          Step {stepIndex + 1} of {STEPS.length}
-        </p>
-        <div className="progress mb-4" style={{ height: '0.5rem' }} aria-hidden="true">
-          <div
-            className="progress-bar"
-            style={{ width: `${((stepIndex + 1) / STEPS.length) * 100}%` }}
-          />
-        </div>
+        <ol className="steps">
+          {STEPS.map(({ title }, index) => (
+            <li
+              key={title}
+              className={index < stepIndex ? 'is-done' : undefined}
+              aria-current={index === stepIndex ? 'step' : undefined}
+            >
+              {title}
+            </li>
+          ))}
+        </ol>
         {formErrors.length > 0 && (
           <div className="alert alert-danger" role="alert">
             {formErrors.map((message, index) => (
@@ -126,9 +129,15 @@ export function ApplicationPage() {
           </div>
         )}
         <form noValidate onSubmit={(event) => void handleFormSubmit(event)}>
-          <h2 className="h4 mb-3" ref={headingRef} tabIndex={-1} style={{ outline: 'none' }}>
-            {STEPS[stepIndex].title}
-          </h2>
+          <div className="d-flex flex-wrap align-items-baseline justify-content-between mb-3">
+            <h2 className="mb-0" ref={headingRef} tabIndex={-1}>
+              {STEPS[stepIndex].title}
+            </h2>
+            <span className="text-body-secondary">
+              Step {stepIndex + 1} of {STEPS.length}
+            </span>
+          </div>
+          <div key={stepIndex} className="step-fields">
           {stepIndex === 0 && (
             <>
               <FormField label="Full name" autoComplete="name" {...field('fullName')} />
@@ -199,6 +208,7 @@ export function ApplicationPage() {
               />
             </>
           )}
+          </div>
           <div className="d-flex justify-content-between mt-4">
             {stepIndex > 0 && (
               <button
@@ -216,6 +226,10 @@ export function ApplicationPage() {
             />
           </div>
         </form>
+      </div>
+      <div className="screen-side wide-only">
+        <BlankCard name={fullName} />
+        <p className="text-body-secondary mt-4">A card is issued only if you are approved.</p>
       </div>
     </div>
   )

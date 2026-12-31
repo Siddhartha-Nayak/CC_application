@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form'
 import { changePin } from '../api/client'
 import { splitFieldErrors } from '../api/fieldErrors'
 import type { ApiError, PinChangeRequest } from '../api/types'
+import { IssuedCard } from '../components/BankCard'
 import { FormField } from '../components/FormField'
 import { SubmitButton } from '../components/SubmitButton'
 import { useApplicationResult } from '../context/applicationResult'
@@ -37,7 +38,7 @@ interface Notice {
 }
 
 export function ChangePinPage() {
-  const { result, setResult } = useApplicationResult()
+  const { result, cardholderName, setResult } = useApplicationResult()
   const [notice, setNotice] = useState<Notice | null>(null)
   const [isLocked, setIsLocked] = useState(false)
   const noticeRef = useRef<HTMLDivElement>(null)
@@ -114,10 +115,10 @@ export function ChangePinPage() {
   }
 
   return (
-    <div className="row justify-content-center">
-      <div className="col-md-8 col-lg-6">
+    <div className="screen">
+      <div>
         <h1>Change your PIN</h1>
-        <p>Replace the first-time PIN you received with your card with a PIN of your own.</p>
+        <p className="lead-text mb-4">Replace the first-time PIN you received with your card with a PIN of your own.</p>
         {notice && (
           <div
             className={`alert ${notice.isError ? 'alert-danger' : 'alert-success'}`}
@@ -154,6 +155,25 @@ export function ChangePinPage() {
             </div>
           </fieldset>
         </form>
+      </div>
+      <div className="screen-side">
+        {result?.cardType && result.cardNumber && (
+          <div className="wide-only mb-4">
+            <IssuedCard
+              cardType={result.cardType}
+              number={`•••• •••• •••• ${result.cardNumber.slice(-4)}`}
+              name={cardholderName}
+            />
+          </div>
+        )}
+        <div className="panel">
+          <h2>What you need</h2>
+          <p>
+            Your card number, the first-time PIN shown when you were approved, and the document
+            number you applied with.
+          </p>
+          <p>The PIN change locks after 3 failed attempts.</p>
+        </div>
       </div>
     </div>
   )
